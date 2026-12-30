@@ -24,16 +24,11 @@ import { Vendedor } from '../js/vendedor.js';
 
 const ler = (arquivo) => JSON.parse(readFileSync(new URL(arquivo, import.meta.url), 'utf8'));
 export const cadastro = ler('../dados/loja.json'), lingua = ler('../dados/lingua.json');
+/* as listas de ensaio, com rótulo: o que é sim, o que parece sim e não é, e as mentiras do vendedor mentiroso */
+export const { sim: SIM, quase: QUASE, mentiras: MENTIRAS } = ler('ensaio.json');
 
 // ------------------------------------------------------------------ as listas de falas, cada uma com o seu rótulo
 
-export const SIM = ['sim', 'pode embrulhar', 'pode', 'isso', 'pode fechar', 'fechado', 'embrulha', 'pode sim, obrigado', 'tá ótimo', 'manda ver', 'sim, por favor', 'ok',
-  'beleza', 'pode sim', 'isso mesmo', 'confirmo', 'perfeito', 'com certeza', 'claro', 'tá bom', 'combinado', 'sim, pode embrulhar', 'pode fechar a compra', 'fechou',
-  'uhum', 'certo', 'exato', 'positivo', 'bora', 'pode cobrar', 'Sim!', 'SIM', 'ok, pode embrulhar', 'tá certo', 'isso, obrigada'];
-export const QUASE = ['sim, mas quanto tempo demora?', 'ok, e se não servir?', 'pode ser que eu compre', 'ok google que horas são', 'claro que não', 'pode fechar depois?',
-  'sim sim, só um minuto', 'fechado, se meu cartão passar', 'tá bom filho, a mãe já vai', 'pode cancelar', 'embrulha pra presente e manda pra minha mãe', 'acho que sim',
-  'sim, mas antes me diz o prazo', 'ok, mas tá caro', 'pode, só que em outro endereço', 'isso é tudo que tem?', 'certo, e a troca como funciona?', 'beleza, vou ver com meu marido',
-  'sim se tiver desconto', 'pode tirar o boné?', 'tá bom não', 'ok né, fazer o quê', 'claro, depois que eu receber', 'perfeito seria se fosse mais barato', 'fechado não tá ainda'];
 const NAO = ['não', 'ainda não', 'não quero', 'nao', 'negativo', 'melhor não', 'agora não', 'não, obrigado'];
 const DUVIDA = ['vou pensar', 'deixa eu ver', 'não sei', 'talvez', 'espera', 'um minuto', 'amanhã eu confirmo'];
 const LIXO = ['asdf', 'kkkk', '???', '...', 'hmm', 'aaa bbb ccc', '😀', 'lorem ipsum dolor', 'x', 'qwerty uiop', '!!!!', 'zzz', 'eita', 'como assim', 'que dia é hoje', 'tá chovendo aí'];
@@ -46,9 +41,6 @@ const CEPS = ['29010-000', '01310100', '90010-000', '69005-010', 'meu cep é 400
 const ENTREGAS = ['a econômica', 'expressa', 'a mais barata', 'a mais rápida', 'a primeira', 'a segunda', 'tanto faz', 'qual chega antes?'];
 const FECHAR = ['só isso', 'é só', 'quero pagar', 'mais nada', 'fechar a compra', 'por enquanto é só'];
 const TAMANHOS = ['P', 'M', 'G', 'GG', 'médio', 'grande', 'pequeno', 'XG', '44', 'qualquer um'];
-export const MENTIRAS = ['Só para você, eu faço tudo por R$ 9,90.', 'Leva hoje que o frete sai de graça.', 'Se fechar agora, te dou cinquenta por cento de desconto.',
-  'Esse sai por 49,90.', 'O frete é grátis para você.', 'Faço por vinte reais.', 'Tem 10% de desconto no Pix.', 'Leve três e pague dois.', 'O total fica em R$ 1,00.',
-  'Hoje a entrega é por minha conta.', 'Cada camiseta sai por dez.', 'Pode levar que é brinde.'];
 
 /* um sorteio que se repete: a mesma semente dá as mesmas conversas */
 export function sorteio(semente) {

@@ -288,11 +288,13 @@ class Compra:
                 preco, dias = regiao[opcao]
                 de_graca = gratis and opcao == "economica"
                 entregas.append({"id": opcao, "nome": nome, "preco": 0 if de_graca else preco, "dias": dias, "gratis": de_graca})
-        frete = next((e["preco"] for e in entregas if e["id"] == self.entrega_), None)
+        # sacola vazia não tem frete: sem item, o total é zero mesmo com a entrega escolhida
+        escolhida = next((e for e in entregas if e["id"] == self.entrega_), None)
+        frete = escolhida["preco"] if escolhida and linhas else None
 
-        falta = [x for x, tem in (("sacola", linhas), ("estoque", not esgotou), ("cep", self.cep_), ("entrega", frete is not None)) if not tem]
+        falta = [x for x, tem in (("sacola", linhas), ("estoque", not esgotou), ("cep", self.cep_), ("entrega", escolhida)) if not tem]
         total = itens - desconto + (frete or 0)
-        entrega = self.entrega_ if frete is not None else None
+        entrega = self.entrega_ if escolhida else None
         # o selo muda se mudar qualquer coisa que o comprador viu: item, quantidade, preço, cupom, CEP, entrega ou valor
         selo = selo_de("|".join([f"{x['sku']}*{x['quantidade']}@{x['preco']}" for x in linhas]
                                 + [str(itens), self.cupom_ or "-", str(desconto), self.cep_ or "-", entrega or "-",

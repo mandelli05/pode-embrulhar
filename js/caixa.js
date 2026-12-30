@@ -178,10 +178,11 @@ export class Compra {
         entregas.push({ id: opcao, nome, preco: deGraca ? 0 : preco, dias, gratis: deGraca });
       }
     }
-    const escolhida = entregas.find((e) => e.id === this.entregaDita), frete = escolhida ? escolhida.preco : null;
+    // sacola vazia não tem frete: sem item, o total é zero mesmo com a entrega escolhida
+    const escolhida = entregas.find((e) => e.id === this.entregaDita), frete = escolhida && linhas.length ? escolhida.preco : null;
 
-    const falta = [['sacola', linhas.length], ['estoque', !esgotou.length], ['cep', this.cepDito], ['entrega', frete !== null]].filter(([, tem]) => !tem).map(([x]) => x);
-    const total = itens - desconto + (frete ?? 0), entrega = frete !== null ? this.entregaDita : null;
+    const falta = [['sacola', linhas.length], ['estoque', !esgotou.length], ['cep', this.cepDito], ['entrega', escolhida]].filter(([, tem]) => !tem).map(([x]) => x);
+    const total = itens - desconto + (frete ?? 0), entrega = escolhida ? this.entregaDita : null;
     // o selo muda se mudar qualquer coisa que o comprador viu: item, quantidade, preço, cupom, CEP, entrega ou valor
     const selo = seloDe([...linhas.map((x) => `${x.sku}*${x.quantidade}@${x.preco}`), String(itens), this.cupomDito || '-', String(desconto),
       this.cepDito || '-', entrega || '-', frete === null ? '-' : String(frete), String(total)].join('|'));

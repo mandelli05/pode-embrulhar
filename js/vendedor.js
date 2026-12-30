@@ -481,6 +481,7 @@ export class Vendedor {
     const feito = this.loja.fechar(this.compra, this.seloVisto, `${this.compra.id}-sim-${++this.confirmacoes}`);
     if (!feito.ok) {
       if (feito.motivo === 'sem_estoque') return this.esgotou({ esgotou: [feito.sku] }, r);
+      if (feito.motivo === 'falta' && feito.falta.includes('estoque')) return this.fechamento(r); // alguém levou antes: o fechamento diz o que acabou
       r.diz('A sacola mudou depois do resumo. Confere de novo.');
       return this.fechamento(r);
     }
@@ -491,7 +492,7 @@ export class Vendedor {
 
   noPagamento(f, r) {
     if (f.intencao === 'pagar') { const p = this.pagou(); r.r.partes.push(...p.partes); r.r.eventos.push(...p.eventos); r.r.fim = p.fim; return undefined; }
-    if (f.intencao === 'desistir' || f.intencao === 'esvaziar' || f.sim === false) {
+    if (f.intencao === 'desistir' || f.intencao === 'esvaziar') { // um "não" solto não desfaz pedido: tem que dizer que desistiu
       const desfeito = this.loja.desistir(this.compra.pedido);
       r.r.eventos.push({ tipo: 'desfez', pedido: desfeito.pedido });
       this.esperando = null; this.fim = true; r.r.fim = true;

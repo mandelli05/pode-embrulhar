@@ -107,7 +107,7 @@
   ],
   [
    "desistir",
-   "\\b(cancela\\w*|desisto|desistir|desisti|esquece tudo|deixa pra la|nao quero mais nada|nao vou (mais )?(levar|querer|comprar))\\b"
+   "\\b(cancela\\w*|desisto|desistir|desisti|esquece tudo|deixa pra la|nao quero mais nada|nao quero mais$|nao vou (mais )?(levar|querer|comprar))\\b"
   ],
   [
    "esvaziar",

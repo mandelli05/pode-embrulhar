@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Configuração do Pix de mentira",
+  "description": "O Pix de mentira não cobra nada. A configuração só diz isso.",
+  "type": "object",
+  "properties": {
+    "environment": {
+      "const": "de_mentira"
+    }
+  },
+  "required": [
+    "environment"
+  ],
+  "additionalProperties": false
+}
