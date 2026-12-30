@@ -171,6 +171,9 @@ class Ouvido:
         # "quanto é a expressa?" pergunta o preço: não escolhe a entrega
         if f["entrega"] and re.search(r"\b(quanto|qual|quais|que)\b", s) and esperando != "entrega":
             f["entrega"] = None
+        # "qual chega antes?" também é pergunta: com interrogação, ou começando por qual ou quanto, só escolhe se disser o nome da entrega
+        if f["entrega"] and ("?" in str(texto) or re.match(r"(qual|quais|quanto)\b", s)) and not re.search(r"\b(economic[ao]|express[ao])\b", s):
+            f["entrega"] = None
 
         f["mais"], f["troca"] = bool(self.mais.search(s)), bool(self.troca.search(s))
         e_todos = self.todos.search(s)
@@ -181,15 +184,29 @@ class Ouvido:
             item = self._item(pedaco)
             if not any(item.values()):
                 continue
-            if not item["produto"] and not item["opcoes"] and anterior and (item["cor"] or item["cor_que_nao_tem"] or item["tamanho"]):
-                # "camiseta preta e branca", "preta M e G": o pedaço sem produto fala do mesmo produto do pedaço de antes
+            com_cor = bool(item["cor"] or item["cor_que_nao_tem"])
+            if not item["produto"] and not item["opcoes"] and anterior and (com_cor or item["tamanho"]):
+                # "jaqueta amarela, G" e "..., as duas no M": o pedaço sem produto e sem quantidade traz o que faltava ao pedaço de antes
+                alvos = [x for x in f["itens"] if x["produto"] or x["opcoes"]] if f["todos"] else [anterior]
+                if not item["quantidade"] and all((not com_cor or not (x["cor"] or x["cor_que_nao_tem"])) and (not item["tamanho"] or not x["tamanho"]) for x in alvos):
+                    for x in alvos:
+                        if com_cor:
+                            x["cor"], x["cor_que_nao_tem"] = item["cor"], item["cor_que_nao_tem"]
+                        if item["tamanho"]:
+                            x["tamanho"] = item["tamanho"]
+                    continue
+                # "camiseta preta e branca", "preta M e G", "uma preta e uma branca": é outro item, do mesmo produto do pedaço de antes
                 item["produto"], item["opcoes"] = anterior["produto"], anterior["opcoes"]
-                if not item["cor"] and not item["cor_que_nao_tem"]:
+                if not com_cor:
                     item["cor"], item["cor_que_nao_tem"] = anterior["cor"], anterior["cor_que_nao_tem"]
+                # "dois moletons, um cinza P e um preto P": o pedaço de antes só dizia o produto e a conta. Era o título da lista, não um item
+                if (anterior["quantidade"] or 0) >= 2 and not (anterior["cor"] or anterior["cor_que_nao_tem"] or anterior["tamanho"]) and f["intencao"] != "tirar":
+                    f["itens"] = [x for x in f["itens"] if x is not anterior]
             f["itens"].append(item)
             if item["produto"] or item["opcoes"]:
                 anterior = item
         # um número solto só é quantidade se vier com produto, cor ou tamanho, com "mais", ou sozinho na fala ("quero duas")
-        solto = bool(re.fullmatch(r"(quero |sao |na verdade |vou querer )*\w+", s, A)) and not re.search(r"outr[oa]s?$", s)
+        solto = bool(re.fullmatch(r"(quero |sao |so |apenas |na verdade |vou querer )*\w+( dess[ea]s?| del[ea]s?| dest[ea]s?| iguais| unidades?| pecas?)?", s, A)) \
+            and not re.search(r"outr[oa]s?$", s)
         f["itens"] = [i for i in f["itens"] if i["produto"] or i["opcoes"] or i["cor"] or i["cor_que_nao_tem"] or i["tamanho"] or f["mais"] or solto]
         return f

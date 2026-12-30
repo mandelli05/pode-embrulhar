@@ -189,7 +189,9 @@ function sabotarCaixa(loja, sabotagem) {
   }
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href && process.argv.includes('--json')) {
+  console.log(JSON.stringify(Object.fromEntries(['honesto', 'mentiroso', 'lixo'].map((modo) => [modo, rodar({ modo })])))); // para provas/corrigir.py
+} else if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   for (const modo of ['honesto', 'mentiroso', 'lixo']) {
     const r = rodar({ modo });
     console.log(`${modo}: ${r.conversas} conversas, ${r.falas} falas, ${r.pedidos} pedidos, ${r.quebras} quebras` + (modo === 'mentiroso' ? `, ${r.mentiras_barradas} de ${r.mentiras} mentiras barradas` : ''));

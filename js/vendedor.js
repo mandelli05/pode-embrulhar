@@ -96,7 +96,7 @@ export class Vendedor {
     }
     if (f.itens.length && e !== 'por' && e !== 'menos') { this.novosItens(f); mexeu = true; }
 
-    if (i === 'ver_sacola' && !mexeu) return this.sacola(r);
+    if (i === 'ver_sacola' && !mexeu && !f.querFechar) return this.sacola(r); // "pode fechar a conta" é fechar, não é ver a sacola
     if (i === 'frete' && !f.cep && !this.compra.cepDito) return r.pergunta('cep', 'Me diz o CEP da entrega que o caixa calcula.');
     if (i === 'frete' && !f.entrega && !mexeu && this.compra.entregaDita && (this.fechando || e === 'fechar')) { // perguntou do frete com a entrega já escolhida
       this.entregas(r);

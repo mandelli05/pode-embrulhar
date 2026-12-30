@@ -88,7 +88,7 @@
   ],
   [
    "expressa",
-   "\\b(expressa|expresso|mais rapida|mais rapido|rapida|rapido|a segunda|segunda|urgente)\\b"
+   "\\b(expressa|expresso|mais rapida|mais rapido|rapida|rapido|a segunda|segunda|urgente|cheg\\w+ (primeiro|antes|mais rapido|mais cedo))\\b"
   ]
  ],
  "cep": "\\b(\\d{5})[- ]?(\\d{3})\\b|\\b(\\d{2})\\.(\\d{3})-?(\\d{3})\\b",
@@ -143,7 +143,7 @@
   ],
   [
    "fechar",
-   "\\b(pode embrulhar|embrulha|embrulhar|embrulhe|pode fechar|fecha\\w* (a |o |essa |esse )?(conta|compra|pedido|sacola)|finaliza\\w*|fechar|pode cobrar|quero pagar|ja quero pagar|vou pagar|pagar|passa no caixa|ir pro caixa|so isso|e so|era so|era isso|so esses?|so essas?|mais nada|nada mais|por enquanto e so|ja escolhi|terminei|pronto e isso)\\b"
+   "\\b(pode embrulhar|embrulha|embrulhar|embrulhe|pode fechar|fecha\\w* (a |o |essa |esse )?(conta|compra|pedido|sacola)|finaliza\\w*|fechar|pode cobrar|quero pagar|ja quero pagar|vou pagar|pagar|passa no caixa|ir pro caixa|so isso|e so|era so|era isso|so esses?|so essas?|mais nada|nada mais|por enquanto e so|ja escolhi|terminei|pronto e isso|fechou|fechado)\\b|^(e )?isso( mesmo| ai)?$"
   ],
   [
    "despedida",
@@ -155,8 +155,8 @@
   ]
  ],
  "acabei": "\\b(so isso|e so|era so|era isso|so esses?|so essas?|mais nada|nada mais|por enquanto e so)\\b",
- "sim_frases": "\\b(pode embrulhar|pode fechar|pode cobrar|pode mandar|pode sim|pode ser|claro que sim|com certeza|tudo certo|ta certo|ta otimo|ta bom|esta bom|esta certo|manda ver|mandar ver|nao tem problema|sem problema)\\b",
- "sim": "\\b(sim|afirmativo|joia|legal|show|certissimo|tranquilo|isso|claro|certo|certinho|correto|exato|exatamente|positivo|perfeito|fechado|fechou|combinado|beleza|blz|ok|okay|uhum|aham|otimo|maravilha|confirmo|confirma|confirmado|bora|embrulha|embrulhe|fecha|pode)\\b(?! (deixar|esperar|mudar|trocar|tirar|esquecer|repetir|falar|me|passar|colocar|por(?! favor| gentileza)|botar|dizer))",
+ "sim_frases": "\\b(pode embrulhar|pode fechar|pode cobrar|pode mandar ver|pode mandar|manda bala|show de bola|por mim tudo bem|tudo bem|de acordo|bora la|pode sim|pode ser|claro que sim|com certeza|tudo certo|ta certo|ta otimo|ta bom|esta bom|esta certo|manda ver|mandar ver|nao tem problema|sem problema)\\b|^ss?$|^quero$",
+ "sim": "\\b(s+i+m+|yes|vai|vamos|manda|concordo|afirmativo|joia|legal|show|certissimo|tranquilo|isso|claro|certo|certinho|correto|exato|exatamente|positivo|perfeito|fechado|fechou|combinado|beleza|blz|ok|okay|uhum|aham|otimo|maravilha|confirmo|confirma|confirmado|bora|embrulha|embrulhe|fecha|pode)\\b(?! (deixar|esperar|mudar|trocar|tirar|esquecer|repetir|falar|me|passar|colocar|por(?! favor| gentileza)|botar|dizer)\\b)",
  "nao": "\\b(nao|nunca|negativo|errado|nenhum|nenhuma|nada disso|esquece|esquecer|deixa pra la|deixa quieto|de jeito nenhum|nem pensar)\\b|^deixa( iss[oa]| ess[ea])?$",
  "duvida": "\\b((eu |te |eu te )?(confirmo|aviso|volto|falo|vejo|compro|fecho|pago) (amanha|depois|mais tarde|outra hora|outro dia|semana que vem|ja ja|daqui a pouco|logo|em instantes)|(amanha|mais tarde|depois|ja ja|daqui a pouco|logo|em instantes|ja) (eu |te |eu te )?(confirmo|aviso|volto|vejo|falo|compro|fecho|pago)|vou pensar|vou ver|deixa eu (ver|pensar|olhar|conferir|perguntar)|preciso (ver|pensar|olhar)|nao sei|talvez|espera|pera|perai|pera ai|um momento|um minuto|um minutinho|um instante|um segundo|calma|ainda nao|nao tenho certeza|to so olhando|so olhando|so pesquisando)\\b",
  "sim_enchimento": [
@@ -212,7 +212,8 @@
   "compra",
   "conta",
   "tudo",
-  "gentileza"
+  "gentileza",
+  "la"
  ],
  "troca": "\\b(na verdade|melhor|prefiro|troca\\w*|muda\\w*|mude|em vez|ao inves|pensando bem|errei|quis dizer)\\b"
 }

@@ -94,6 +94,8 @@ export function criarOuvido(lingua, cadastro) {
     if (f.entrega && esperando !== 'entrega' && !/\b(economic[ao]|express[ao])\b/.test(s) && f.intencao !== 'frete') f.entrega = null;
     // "quanto é a expressa?" pergunta o preço: não escolhe a entrega
     if (f.entrega && /\b(quanto|qual|quais|que)\b/.test(s) && esperando !== 'entrega') f.entrega = null;
+    // "qual chega antes?" também é pergunta: com interrogação, ou começando por qual ou quanto, só escolhe se disser o nome da entrega
+    if (f.entrega && (String(texto).includes('?') || /^(qual|quais|quanto)\b/.test(s)) && !/\b(economic[ao]|express[ao])\b/.test(s)) f.entrega = null;
 
     f.mais = MAIS.test(s);
     f.troca = TROCA.test(s);
@@ -103,16 +105,25 @@ export function criarOuvido(lingua, cadastro) {
     for (const pedaco of s.split(JUNTAS)) {
       const item = itemDe(pedaco);
       if (!item.produto && !item.opcoes && !item.cor && !item.corQueNaoTem && !item.tamanho && !item.quantidade) continue;
-      if (!item.produto && !item.opcoes && anterior && (item.cor || item.corQueNaoTem || item.tamanho)) {
-        // "camiseta preta e branca", "preta M e G": o pedaço sem produto fala do mesmo produto do pedaço de antes
+      const comCor = Boolean(item.cor || item.corQueNaoTem);
+      if (!item.produto && !item.opcoes && anterior && (comCor || item.tamanho)) {
+        // "jaqueta amarela, G" e "..., as duas no M": o pedaço sem produto e sem quantidade traz o que faltava ao pedaço de antes
+        const alvos = f.todos ? f.itens.filter((x) => x.produto || x.opcoes) : [anterior];
+        if (!item.quantidade && alvos.every((x) => (!comCor || (!x.cor && !x.corQueNaoTem)) && (!item.tamanho || !x.tamanho))) {
+          for (const x of alvos) { if (comCor) { x.cor = item.cor; x.corQueNaoTem = item.corQueNaoTem; } if (item.tamanho) x.tamanho = item.tamanho; }
+          continue;
+        }
+        // "camiseta preta e branca", "preta M e G", "uma preta e uma branca": é outro item, do mesmo produto do pedaço de antes
         item.produto = anterior.produto; item.opcoes = anterior.opcoes;
-        if (!item.cor && !item.corQueNaoTem) { item.cor = anterior.cor; item.corQueNaoTem = anterior.corQueNaoTem; }
+        if (!comCor) { item.cor = anterior.cor; item.corQueNaoTem = anterior.corQueNaoTem; }
+        // "dois moletons, um cinza P e um preto P": o pedaço de antes só dizia o produto e a conta. Era o título da lista, não um item
+        if (anterior.quantidade >= 2 && !anterior.cor && !anterior.corQueNaoTem && !anterior.tamanho && f.intencao !== 'tirar') f.itens = f.itens.filter((x) => x !== anterior);
       }
       f.itens.push(item);
       if (item.produto || item.opcoes) anterior = item;
     }
     // um número solto só é quantidade se vier com produto, cor ou tamanho, com "mais", ou sozinho na fala ("quero duas")
-    f.itens = f.itens.filter((i) => i.produto || i.opcoes || i.cor || i.corQueNaoTem || i.tamanho || f.mais || (/^(quero |sao |na verdade |vou querer )*\w+$/.test(s) && !/outr[oa]s?$/.test(s)));
+    f.itens = f.itens.filter((i) => i.produto || i.opcoes || i.cor || i.corQueNaoTem || i.tamanho || f.mais || (/^(quero |sao |so |apenas |na verdade |vou querer )*\w+( dess[ea]s?| del[ea]s?| dest[ea]s?| iguais| unidades?| pecas?)?$/.test(s) && !/outr[oa]s?$/.test(s)));
     return f;
   };
 }

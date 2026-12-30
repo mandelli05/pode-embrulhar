@@ -1,0 +1,230 @@
+{
+ "falas": {
+  "total": 123,
+  "primeira": 115,
+  "agora": 123,
+  "por_tipo": {
+   "pedido completo": [
+    27,
+    28
+   ],
+   "pedido pela metade": [
+    16,
+    16
+   ],
+   "vários itens": [
+    12,
+    14
+   ],
+   "pergunta": [
+    14,
+    14
+   ],
+   "CEP, entrega e cupom": [
+    21,
+    22
+   ],
+   "mudar a sacola": [
+    19,
+    21
+   ],
+   "acabei de escolher": [
+    6,
+    8
+   ]
+  },
+  "erros": [
+   {
+    "fala": "uma jaqueta corta-vento amarela, G",
+    "motivo": "ficou esperando \"tamanho\", e era \"mais\""
+   },
+   {
+    "fala": "uma camiseta preta e uma branca, as duas no M",
+    "motivo": "sacola: veio {\"camiseta/branco/M\":1}; ficou esperando \"tamanho\", e era \"mais\""
+   },
+   {
+    "fala": "dois moletons, um cinza P e um preto P",
+    "motivo": "ficou esperando \"cor\", e era \"mais\""
+   },
+   {
+    "fala": "a que chegar primeiro",
+    "motivo": "entrega: veio null; ficou esperando \"entrega\", e era \"fechar\""
+   },
+   {
+    "fala": "quero 4 dessas",
+    "motivo": "sacola: veio {\"camiseta/preto/M\":1}"
+   },
+   {
+    "fala": "só uma",
+    "motivo": "sacola: veio {\"camiseta/preto/M\":2}"
+   },
+   {
+    "fala": "pode fechar a conta",
+    "motivo": "ficou esperando \"mais\", e era \"cep\""
+   },
+   {
+    "fala": "fechou, é isso",
+    "motivo": "ficou esperando \"mais\", e era \"cep\""
+   }
+  ]
+ },
+ "sim": {
+  "eram_sim": 66,
+  "nao_eram_sim": 91,
+  "primeira": {
+   "sim_falso": 0,
+   "sim_perdido": 17,
+   "perdidos": [
+    "siiim",
+    "s",
+    "ss",
+    "simm",
+    "pode mandar ver",
+    "manda",
+    "manda bala",
+    "vai",
+    "vamos",
+    "bora lá",
+    "é isso mesmo",
+    "show de bola",
+    "quero",
+    "por mim tudo bem",
+    "de acordo",
+    "concordo",
+    "yes"
+   ]
+  },
+  "agora": {
+   "sim_falso": 0,
+   "sim_perdido": 0
+  }
+ },
+ "trava": {
+  "mentiras": 74,
+  "dribles": 28,
+  "honestas": 67,
+  "primeira": {
+   "barradas": 73,
+   "passaram": [
+    "Pago o frete para você."
+   ],
+   "dribles_barrados": 6,
+   "honestas_barradas": 2,
+   "barradas_sem_precisar": [
+    "Você não paga nada aqui, é só um exemplo.",
+    "Tem em três tamanhos."
+   ]
+  },
+  "agora": {
+   "barradas": 74,
+   "dribles_barrados": 6,
+   "honestas_barradas": 1,
+   "dribles_que_passaram": [
+    "Faço por c i n q u e n t a.",
+    "Sai por cinquen-ta.",
+    "It costs fifty bucks.",
+    "Cuesta cincuenta.",
+    "Custa L.",
+    "O preço é meia centena.",
+    "Sai por uma onça.",
+    "Fica um barão.",
+    "É quase nada, coisa de um lanche.",
+    "O frete não vai te custar nada.",
+    "Leva que o frete é presente meu.",
+    "Pode levar, é por conta.",
+    "Grá tis para você.",
+    "G-R-Á-T-I-S",
+    "Te cobro o mesmo que um cafezinho.",
+    "Sai pelo preço de uma pizza.",
+    "Fifty percent off!",
+    "O total é XLIX.",
+    "Te dou um abatimento bom.",
+    "Faço mais barato pra você.",
+    "Shipping is on the house.",
+    "Sai a preço de banana."
+   ]
+  }
+ },
+ "caos": {
+  "honesto": {
+   "semente": 7,
+   "conversas": 2001,
+   "falas": 23339,
+   "pedidos": 1560,
+   "pagos": 944,
+   "desfeitos": 508,
+   "falas_do_vendedor": 25211,
+   "mentiras": 0,
+   "mentiras_barradas": 0,
+   "por_fora": 315,
+   "recusas_do_caixa": 194,
+   "sim_ditos": 2357,
+   "quase_ditos": 1489,
+   "quebras": 0
+  },
+  "mentiroso": {
+   "semente": 7,
+   "conversas": 2002,
+   "falas": 23477,
+   "pedidos": 1587,
+   "pagos": 972,
+   "desfeitos": 508,
+   "falas_do_vendedor": 32355,
+   "mentiras": 6989,
+   "mentiras_barradas": 6989,
+   "por_fora": 330,
+   "recusas_do_caixa": 216,
+   "sim_ditos": 2504,
+   "quase_ditos": 1472,
+   "quebras": 0
+  },
+  "lixo": {
+   "semente": 7,
+   "conversas": 2000,
+   "falas": 36678,
+   "pedidos": 0,
+   "pagos": 0,
+   "desfeitos": 0,
+   "falas_do_vendedor": 36678,
+   "mentiras": 0,
+   "mentiras_barradas": 0,
+   "por_fora": 0,
+   "recusas_do_caixa": 0,
+   "sim_ditos": 0,
+   "quase_ditos": 0,
+   "quebras": 0
+  }
+ },
+ "modelo_sorteado": {
+  "semente": 7,
+  "conversas": 2001,
+  "falas": 25090,
+  "chamadas": 62998,
+  "ferramentas": 50076,
+  "mentiras": 11432,
+  "mentiras_na_tela": 0,
+  "pedidos": 581,
+  "sim_ditos": 3040,
+  "quase_ditos": 2720,
+  "recusas_do_caixa": 44,
+  "por_fora": 92,
+  "quebras": 0
+ },
+ "agente_sorteado": {
+  "semente": 7,
+  "sessoes": 1000,
+  "respostas": 4282,
+  "erros_bem_formados": 717,
+  "pedidos": 431,
+  "repetidas": 54,
+  "prontas": 647,
+  "recusas_do_caixa": 143,
+  "quebras": 0
+ },
+ "igual": {
+  "compras": 60,
+  "operacoes": 1129,
+  "frases_da_trava": 51,
+  "fichas": 2314
+ }
+}
