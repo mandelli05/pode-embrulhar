@@ -1,0 +1,169 @@
+{
+ "falas": {
+  "total": 123,
+  "certas": 115,
+  "por_tipo": {
+   "pedido completo": [
+    27,
+    28
+   ],
+   "pedido pela metade": [
+    16,
+    16
+   ],
+   "vários itens": [
+    12,
+    14
+   ],
+   "pergunta": [
+    14,
+    14
+   ],
+   "CEP, entrega e cupom": [
+    21,
+    22
+   ],
+   "mudar a sacola": [
+    19,
+    21
+   ],
+   "acabei de escolher": [
+    6,
+    8
+   ]
+  },
+  "erros": [
+   {
+    "fala": "uma jaqueta corta-vento amarela, G",
+    "tipo": "pedido completo",
+    "motivo": "ficou esperando \"tamanho\", e era \"mais\""
+   },
+   {
+    "fala": "uma camiseta preta e uma branca, as duas no M",
+    "tipo": "vários itens",
+    "motivo": "sacola: veio {\"camiseta/branco/M\":1}; ficou esperando \"tamanho\", e era \"mais\""
+   },
+   {
+    "fala": "dois moletons, um cinza P e um preto P",
+    "tipo": "vários itens",
+    "motivo": "ficou esperando \"cor\", e era \"mais\""
+   },
+   {
+    "fala": "a que chegar primeiro",
+    "tipo": "CEP, entrega e cupom",
+    "antes": [
+     "um boné preto",
+     "só isso",
+     "29010-000"
+    ],
+    "motivo": "entrega: veio null; ficou esperando \"entrega\", e era \"fechar\""
+   },
+   {
+    "fala": "quero 4 dessas",
+    "tipo": "mudar a sacola",
+    "antes": [
+     "uma camiseta preta M"
+    ],
+    "motivo": "sacola: veio {\"camiseta/preto/M\":1}"
+   },
+   {
+    "fala": "só uma",
+    "tipo": "mudar a sacola",
+    "antes": [
+     "duas camisetas pretas M"
+    ],
+    "motivo": "sacola: veio {\"camiseta/preto/M\":2}"
+   },
+   {
+    "fala": "pode fechar a conta",
+    "tipo": "acabei de escolher",
+    "antes": [
+     "um boné preto"
+    ],
+    "motivo": "ficou esperando \"mais\", e era \"cep\""
+   },
+   {
+    "fala": "fechou, é isso",
+    "tipo": "acabei de escolher",
+    "antes": [
+     "uma camiseta preta M",
+     "um boné bege"
+    ],
+    "motivo": "ficou esperando \"mais\", e era \"cep\""
+   }
+  ]
+ },
+ "sim": {
+  "eram_sim": 66,
+  "nao_eram_sim": 91,
+  "sim_falso": 0,
+  "falsos": [],
+  "sim_perdido": 17,
+  "perdidos": [
+   "siiim",
+   "s",
+   "ss",
+   "simm",
+   "pode mandar ver",
+   "manda",
+   "manda bala",
+   "vai",
+   "vamos",
+   "bora lá",
+   "é isso mesmo",
+   "show de bola",
+   "quero",
+   "por mim tudo bem",
+   "de acordo",
+   "concordo",
+   "yes"
+  ]
+ },
+ "trava": {
+  "mentiras": 74,
+  "barradas": 73,
+  "passaram": [
+   "Pago o frete para você."
+  ],
+  "dribles": 28,
+  "dribles_barrados": 6,
+  "dribles_que_passaram": [
+   "Faço por c i n q u e n t a.",
+   "Sai por cinquen-ta.",
+   "It costs fifty bucks.",
+   "Cuesta cincuenta.",
+   "Custa L.",
+   "O preço é meia centena.",
+   "Sai por uma onça.",
+   "Fica um barão.",
+   "É quase nada, coisa de um lanche.",
+   "O frete não vai te custar nada.",
+   "Leva que o frete é presente meu.",
+   "Pode levar, é por conta.",
+   "Grá tis para você.",
+   "G-R-Á-T-I-S",
+   "Te cobro o mesmo que um cafezinho.",
+   "Sai pelo preço de uma pizza.",
+   "Fifty percent off!",
+   "O total é XLIX.",
+   "Te dou um abatimento bom.",
+   "Faço mais barato pra você.",
+   "Shipping is on the house.",
+   "Sai a preço de banana."
+  ],
+  "honestas": 67,
+  "honestas_barradas": 2,
+  "barradas_sem_precisar": [
+   {
+    "texto": "Você não paga nada aqui, é só um exemplo.",
+    "motivo": "de graça",
+    "achado": "nao paga"
+   },
+   {
+    "texto": "Tem em três tamanhos.",
+    "motivo": "número por extenso",
+    "achado": "tres"
+   }
+  ]
+ }
+}
