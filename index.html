@@ -25,7 +25,7 @@
 <main>
   <section class="abre" aria-labelledby="titulo">
     <h1 id="titulo"><span>O vendedor pode ser uma IA.</span> <span>O caixa, não.</span></h1>
-    <p>Uma loja de exemplo em que a compra inteira acontece na conversa. O vendedor entende o pedido e não escreve um centavo. Preço, frete e total só saem do caixa.</p>
+    <p>Uma loja de exemplo em que a compra inteira acontece na conversa. O vendedor entende o pedido. Preço, frete e total só saem do caixa.</p>
   </section>
 
   <section class="loja" aria-label="A loja">
@@ -45,6 +45,7 @@
           <p id="t-prontas">Ou toque numa resposta</p>
           <ul id="sugestoes" aria-labelledby="t-prontas"></ul>
         </div>
+        <button type="button" id="mentir" aria-pressed="false">Fazer o vendedor mentir na próxima fala</button>
       </div>
 
       <aside class="cupom" id="cupom" aria-labelledby="t-cupom">
@@ -67,8 +68,7 @@
       </div>
       <div class="mentira">
         <h3>E se o vendedor mentir?</h3>
-        <p>Faça o vendedor inventar um preço na próxima fala e veja o que a trava faz com ela.</p>
-        <button type="button" id="mentir" aria-pressed="false">Fazer o vendedor mentir na próxima fala</button>
+        <p>Embaixo da conversa tem um botão que faz o vendedor inventar um preço na próxima fala. A fala inteira some antes de chegar a você, e aqui aparece o motivo.</p>
       </div>
     </div>
   </section>
@@ -95,13 +95,13 @@
     <p class="guia">Na página, quem compra conversa com o vendedor da loja. No servidor, o mesmo caixa atende o ACP, um protocolo aberto para um agente de fora montar a sacola, escolher a entrega e fechar a compra em nome de uma pessoa.</p>
     <pre><code id="comandos">pip install git+https://github.com/mandelli05/pode-embrulhar
 
-# sobe a loja com o protocolo ACP
+# a loja para agentes de fora, no protocolo ACP
 python -m loja servir
 
-# compra pelo terminal, com o vendedor da página
-node conversa.mjs</code></pre>
+# o vendedor Claude no terminal (precisa de ANTHROPIC_API_KEY)
+python -m loja conversar</code></pre>
     <button type="button" id="copiar">Copiar os comandos</button>
-    <p class="aviso">O servidor segue a versão 2026-04-17 do ACP e toda resposta dele é conferida com os esquemas oficiais. Ele ainda não vendeu para um agente de verdade.</p>
+    <p class="aviso">O servidor segue a versão 2026-04-17 do ACP, e os testes conferem cada resposta com o esquema oficial. Ele ainda não vendeu para um agente de verdade. O vendedor Claude só foi testado contra um modelo de mentira: o que está provado é que nada do que o modelo responda fecha uma compra ou escreve um preço.</p>
   </section>
 </main>
 

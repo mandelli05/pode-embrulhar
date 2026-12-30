@@ -58,9 +58,10 @@ main > section { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 /* ---------------------------------------------------------------- o balcão: a conversa e o cupom */
 
 .balcao { display: grid; gap: 22px; margin-top: 18px; grid-template-columns: minmax(0, 1fr); }
-.conversa { display: grid; grid-template-rows: minmax(0, 1fr) auto auto; gap: 12px; padding: 14px; border-radius: 6px; background: #b8956a66; box-shadow: inset 0 0 0 1.5px #23191233; }
+.conversa { display: grid; grid-template-rows: minmax(0, 1fr) auto auto auto; gap: 12px; padding: 14px; border-radius: 6px; background: #b8956a66; box-shadow: inset 0 0 0 1.5px #23191233; }
 .falas { display: flex; flex-direction: column; gap: 10px; min-height: 5.5rem; max-height: min(62vh, 560px); overflow-y: auto; padding: 2px 2px 6px; scrollbar-width: thin; overscroll-behavior: contain; }
 .falas li { max-width: 92%; }
+.falas li.papel { max-width: 100%; }
 .vendedor { align-self: flex-start; font-size: 1.08rem; line-height: 1.4; }
 .vendedor b { font-weight: 600; }
 /* o que veio do caixa aparece com cara de caixa, no meio da fala do vendedor */
@@ -130,8 +131,9 @@ h3 { font: 600 1.08rem/1.3 var(--texto); }
 .cru .seta { display: block; color: var(--cupom-fraca); }
 .cru .barrou { color: #8f1a12; font-weight: 600; }
 .mentira p { margin-top: 6px; max-width: 46ch; }
-.mentira button, #copiar, #nova { margin-top: 12px; padding: 9px 15px; border: 2px solid var(--tinta); border-radius: 999px; background: none; font-weight: 600; }
-.mentira button[aria-pressed="true"] { background: var(--carimbo); border-color: var(--carimbo); color: #fff; }
+#copiar, #nova { margin-top: 12px; padding: 9px 15px; border: 2px solid var(--tinta); border-radius: 999px; background: none; font-weight: 600; }
+#mentir { justify-self: start; padding: 7px 12px; border: 1.5px dashed var(--carimbo); border-radius: 4px; background: none; color: #8f1a12; font-weight: 600; font-size: .95rem; text-align: left; }
+#mentir[aria-pressed="true"] { border-style: solid; background: var(--carimbo); color: #fff; }
 
 .provas > div { margin-top: 10px; }
 .provas p { max-width: 64ch; }
@@ -146,7 +148,8 @@ h3 { font: 600 1.08rem/1.3 var(--texto); }
 .numeros { display: grid; gap: 16px; margin-top: 14px; }
 .numeros li b { display: block; font: 800 1.7rem/1.1 var(--texto); letter-spacing: -.03em; }
 .numeros li span { display: block; margin-top: 3px; max-width: 34ch; font-size: .96rem; }
-details { margin-top: 12px; }
+details { margin-top: 12px; max-width: 46rem; }
+details p { margin-top: 8px; }
 summary { cursor: pointer; font-weight: 600; }
 .erros { margin-top: 10px; display: grid; gap: 10px; max-width: 46rem; }
 .erros li { padding-left: 12px; border-left: 3px solid var(--carimbo); }
@@ -168,7 +171,7 @@ summary { cursor: pointer; font-weight: 600; }
 @media (min-width: 700px) {
   .lado-a-lado { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
   .travas ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; }
-  .numeros { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .numeros { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 28px; }
   .vitrine ul { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding-inline: 0; }
 }
 @media (min-width: 980px) {

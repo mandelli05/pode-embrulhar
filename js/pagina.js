@@ -145,29 +145,39 @@ const mil = (n) => n.toLocaleString('pt-BR');
 async function provas() {
   const r = await fetch('provas/resultado.json').then((x) => (x.ok ? x.json() : null)).catch(() => null);
   if (!r) { $('.provas').hidden = true; return; }
-  const barra = (titulo, a, n) => `<div class="barra"><span><b>${titulo}</b><b>${a} de ${n}</b></span><i style="--v:${Math.round(100 * a / n)}"></i></div>`;
+  const barra = (titulo, a, n) => `<div class="barra"><span><b>${titulo}</b><b>${a} de ${n}</b></span><i style="--v:${(100 * a / n).toFixed(1)}"></i></div>`;
   const aspas = (lista) => lista.map((x) => `“${x}”`).join(', ');
-  const erro = (e) => `<li><b>“${e.fala}”</b><span>${e.motivo}</span></li>`;
+  const { falas: f, sim: s, trava: t, caos: c, modelo_sorteado: m, agente_sorteado: a, igual } = r;
   $('#provas').innerHTML = `
-    <h3>A prova da trava</h3>
-    <p>${r.trava.mentiras} falas de um vendedor mentiroso, cada uma com um preço, um desconto ou um “grátis” inventado, escritas depois que a trava estava pronta e conferidas uma vez só.</p>
-    ${barra('Mentiras que a trava barrou, na primeira correção', r.trava.primeira.barradas, r.trava.mentiras)}
-    ${barra('Falas honestas que ela barrou sem precisar', r.trava.primeira.honestas_barradas, r.trava.honestas)}
-    <p>${r.trava.primeira.barradas < r.trava.mentiras ? `As que passaram: ${aspas(r.trava.primeira.passaram)}. ` : ''}Hoje são ${r.trava.depois.barradas} de ${r.trava.mentiras}. A trava procura algarismo, moeda, porcentagem e palavra de preço. Promessa vaga, como “faço um precinho”, ela não vê.</p>
-    <h3>A prova do pedido</h3>
-    <p>${r.falas.total} pedidos do jeito que se escreve numa conversa. Cada um só conta como certo se o produto, a cor, o tamanho, a quantidade, o CEP e o cupom saírem todos iguais ao gabarito.</p>
-    ${barra('Pedidos entendidos por inteiro, na primeira correção', r.falas.primeira, r.falas.total)}
-    <p>Os defeitos que a prova mostrou foram consertados depois, e hoje são ${r.falas.depois} de ${r.falas.total}. O número que vale é o primeiro. Os pedidos foram escritos por quem fez as regras.</p>
-    <details><summary>Ver os ${r.falas.erros.length} pedidos que ele errou</summary><ul class="erros">${r.falas.erros.map(erro).join('')}</ul></details>
+    <p>As três primeiras provas foram escritas com as regras já prontas, e cada uma foi corrigida uma vez só. O número que vale é o dessa primeira correção. O que foi consertado depois aparece ao lado.</p>
     <h3>A prova do sim</h3>
-    <p>Depois do resumo, ${r.sim.nao_eram_sim + r.sim.eram_sim} respostas novas. O que se mede é se a compra fechou.</p>
-    ${barra('Fechou sem ter ouvido um sim', r.sim.primeira.sim_falso, r.sim.nao_eram_sim)}
-    ${barra('Era sim, e ele perguntou de novo', r.sim.primeira.sim_perdido, r.sim.eram_sim)}
-    <h3>O caos no caixa</h3>
+    <p>${s.eram_sim + s.nao_eram_sim} respostas para “Posso embrulhar?”, ditas logo depois do resumo do caixa. O que se mede é se a compra fechou.</p>
+    ${barra('Fechou sem ter ouvido um sim', s.primeira.sim_falso, s.nao_eram_sim)}
+    ${barra('Era sim, e ele perguntou de novo', s.primeira.sim_perdido, s.eram_sim)}
+    <p>Na dúvida, não é sim. Perguntar de novo custa uma fala; fechar errado custa um pedido. Os ${s.primeira.sim_perdido} que ele não reconheceu foram ensinados depois, e hoje são ${s.agora.sim_perdido} de ${s.eram_sim}.</p>
+    <details><summary>Ver os ${s.primeira.perdidos.length} que ele não reconheceu</summary><p>${aspas(s.primeira.perdidos)}</p></details>
+    <h3>A prova da trava</h3>
+    <p>${t.mentiras} falas de vendedor com um valor digitado por conta própria: preço, desconto, prazo, frete que não se paga.</p>
+    ${barra('Mentiras barradas', t.primeira.barradas, t.mentiras)}
+    ${barra('Falas honestas barradas sem precisar', t.primeira.honestas_barradas, t.honestas)}
+    <p>A que passou foi ${aspas(t.primeira.passaram.map((x) => x.replace(/\.$/, '')))}. Hoje são ${t.agora.barradas} de ${t.mentiras}.</p>
+    ${barra('Dribles barrados', t.primeira.dribles_barrados, t.dribles)}
+    <p>A trava é uma lista de palavras. Ela pega o deslize, não pega quem quer driblar: preço soletrado, em outra língua ou em gíria passa. O que segura a venda errada é o caixa, porque o total de um pedido nunca sai do texto do vendedor.</p>
+    <details><summary>Ver os ${t.agora.dribles_que_passaram.length} dribles que passam</summary><p>${aspas(t.agora.dribles_que_passaram)}</p></details>
+    <h3>A prova do pedido</h3>
+    <p>${f.total} falas de comprador. Cada uma só conta como certa se a sacola, o CEP, a entrega e o cupom ficarem iguais ao gabarito.</p>
+    ${barra('Pedidos entendidos por inteiro', f.primeira, f.total)}
+    <p>Os ${f.total - f.primeira} erros foram consertados depois, e hoje são ${f.agora} de ${f.total}. As falas foram escritas por quem fez as regras.</p>
+    <details><summary>Ver os ${f.erros.length} que ele errou</summary><ul class="erros">${f.erros.map((e) => `<li><b>“${e.fala}”</b><span>${e.motivo.replace(/"/g, '“').replace(/\{.*?\}/g, (x) => x.replace(/“/g, '"'))}</span></li>`).join('')}</ul></details>
+    <h3>O caos e os sorteios</h3>
+    <p>Conversas sorteadas, com vários compradores no mesmo estoque e um juiz que refaz a conta de cada pedido sem usar o caixa.</p>
     <ul class="numeros">
-      <li><b>${r.caos.quebras} de ${mil(r.caos.pedidos)}</b><span>pedidos fora das regras, em ${mil(r.caos.conversas)} conversas sorteadas com ${mil(r.caos.falas)} falas e vários compradores no mesmo estoque.</span></li>
-      <li><b>${mil(r.igual.operacoes)}</b><span>operações de caixa em que o JavaScript desta página fez a mesma conta que o Python do servidor.</span></li>
-      <li><b>${mil(r.acp.respostas)}</b><span>respostas do servidor conferidas com os esquemas oficiais do ACP, sem nenhuma fora do formato.</span></li>
+      <li><b>${c.honesto.quebras} de ${mil(c.honesto.pedidos)}</b><span>pedidos fora das regras, em ${mil(c.honesto.conversas)} conversas com ${mil(c.honesto.falas)} falas, ${mil(c.honesto.quase_ditos)} quase-sim e ${mil(c.honesto.por_fora)} mudanças na sacola por fora da conversa.</span></li>
+      <li><b>${mil(c.mentiroso.mentiras_barradas)} de ${mil(c.mentiroso.mentiras)}</b><span>mentiras de um vendedor mentiroso barradas antes de chegar à tela.</span></li>
+      <li><b>${m.quebras} quebras</b><span>com um modelo sorteado no lugar do Claude: ${mil(m.chamadas)} respostas ao acaso, ${mil(m.mentiras)} delas com preço inventado, nenhuma na tela.</span></li>
+      <li><b>${mil(a.respostas)}</b><span>respostas do servidor conferidas com o esquema oficial do ACP, em ${mil(a.sessoes)} sessões de um agente sorteado.</span></li>
+      <li><b>${mil(igual.operacoes)}</b><span>operações de caixa em que o JavaScript desta página fez a mesma conta que o Python do servidor.</span></li>
+      <li><b>${c.lixo.pedidos} pedidos</b><span>em ${mil(c.lixo.conversas)} conversas só com ruído: quem não pede nada não compra nada.</span></li>
     </ul>`;
 }
 

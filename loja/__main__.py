@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import os
 import sys
 
 from .caixa import Compra, Loja, reais
@@ -74,7 +75,13 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("conversar", help="compra conversando com o vendedor Claude").set_defaults(fazer=conversar)
     sub.add_parser("produtos", help="os itens, os preços e o estoque").set_defaults(fazer=produtos)
     args = comando.parse_args(argv)
-    return args.fazer(args)
+    try:
+        codigo = args.fazer(args)
+        sys.stdout.flush()
+        return codigo
+    except BrokenPipeError:                     # a saída ia para um `head`, que já fechou
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+        return 0
 
 
 if __name__ == "__main__":

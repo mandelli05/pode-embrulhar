@@ -148,6 +148,11 @@ def test_quantidade_vem_repetindo_o_id_ou_no_campo(agente):
     assert s["line_items"] == [] and codigos(s) == ["missing", "missing"]              # faltam os itens e o endereço
 
 
+def test_o_agente_nao_manda_preco(agente):
+    s = conferir(agente.criar({"id": "jaqueta/preto/M", "name": "jaqueta baratinha", "unit_amount": 1}))
+    assert totais(s)["total"] == 24990 and s["line_items"][0]["unit_amount"] == 24990 and s["line_items"][0]["name"] == "jaqueta corta-vento preta M"
+
+
 def test_o_que_nao_cabe_no_estoque_ou_no_maximo(agente):
     s = conferir(agente.criar({"id": "meia/preto/U", "quantity": 9}, {"id": "camiseta/branco/M", "quantity": 4}, "camiseta/branco/GG", "bone/bege/U"))
     assert [(x["item"]["id"], x["quantity"]) for x in s["line_items"]] == [("meia/preto/U", 6), ("camiseta/branco/M", 2), ("bone/bege/U", 1)]

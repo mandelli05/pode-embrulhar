@@ -1,5 +1,13 @@
 {
+  "name": "pode-embrulhar",
+  "version": "1.0.0",
   "private": true,
+  "description": "Loja de exemplo em que a compra inteira acontece na conversa.",
   "type": "module",
-  "scripts": { "test": "node --test testes/*.test.mjs" }
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test testes/*.test.mjs",
+    "provas": "python provas/corrigir.py",
+    "conversa": "node conversa.mjs"
+  }
 }

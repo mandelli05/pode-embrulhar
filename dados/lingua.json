@@ -131,7 +131,7 @@
   ],
   [
    "preco",
-   "\\bquanto (custa\\w*|e|eh|sai|ta|esta|fica|que e|que custa|vale|ficam|saem)\\b|\\bqual (e |eh )?(o )?(preco|valor)\\b|\\b(preco|precos|valor|valores)\\b"
+   "\\bquanto (custa\\w*|e|eh|sai|ta|esta|fica|que e|que custa|vale|ficam|saem)\\b|\\bqual (e |eh )?(o )?(preco|valor)\\b|\\b(preco|precos|valor|valores)\\b|\\bpor quanto\\b"
   ],
   [
    "vitrine",
