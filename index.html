@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pode embrulhar</title>
+<meta name="description" content="Uma loja de exemplo em que a compra inteira acontece na conversa. O vendedor entende o pedido e não escreve um centavo. Preço, frete e total só saem do caixa.">
+<meta name="theme-color" content="#c9a779">
+<meta property="og:title" content="O vendedor pode ser uma IA. O caixa, não.">
+<meta property="og:description" content="Uma loja de exemplo em que a compra inteira acontece na conversa. O vendedor entende o pedido e não escreve um centavo. Preço, frete e total só saem do caixa.">
+<meta property="og:image" content="https://mandelli05.github.io/pode-embrulhar/img/capa.png">
+<meta property="og:url" content="https://mandelli05.github.io/pode-embrulhar/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="preload" href="fontes/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo">
+  <p class="etiqueta">Pode embrulhar</p>
+  <a href="https://github.com/mandelli05/pode-embrulhar">Ver código</a>
+</header>
+
+<main>
+  <section class="abre" aria-labelledby="titulo">
+    <h1 id="titulo"><span>O vendedor pode ser uma IA.</span> <span>O caixa, não.</span></h1>
+    <p>Uma loja de exemplo em que a compra inteira acontece na conversa. O vendedor entende o pedido e não escreve um centavo. Preço, frete e total só saem do caixa.</p>
+  </section>
+
+  <section class="loja" aria-label="A loja">
+    <div class="vitrine">
+      <h2 id="t-vitrine">Na loja hoje</h2>
+      <ul id="vitrine" aria-labelledby="t-vitrine"></ul>
+    </div>
+
+    <div class="balcao">
+      <div class="conversa">
+        <ol id="falas" class="falas" role="log" aria-live="polite" aria-label="A conversa com o vendedor" tabindex="0"></ol>
+        <form id="escreve" autocomplete="off">
+          <label for="campo">Escreva para o vendedor</label>
+          <div><input id="campo" type="text" enterkeyhint="send" placeholder="Quero um boné bege" disabled><button type="submit" disabled>Enviar</button></div>
+        </form>
+        <div class="prontas" id="prontas" hidden>
+          <p id="t-prontas">Ou toque numa resposta</p>
+          <ul id="sugestoes" aria-labelledby="t-prontas"></ul>
+        </div>
+      </div>
+
+      <aside class="cupom" id="cupom" aria-labelledby="t-cupom">
+        <h2 id="t-cupom">Pode embrulhar</h2>
+        <p class="sub">loja de exemplo · nada aqui é cobrado</p>
+        <div id="conta" aria-live="polite"><p class="vazio">A sacola está vazia.</p></div>
+        <p class="carimbo" id="carimbo" hidden>pago de mentira</p>
+      </aside>
+    </div>
+    <p class="aviso-loja">O que aparece em papel branco veio do caixa. Nesta página o vendedor é feito de regras e roda no seu navegador; no servidor, ele pode ser o Claude. O caixa é o mesmo. A loja, os produtos, o estoque e o Pix são de mentira, e nada do que você escreve sai daqui.</p>
+  </section>
+
+  <section class="dentro" aria-labelledby="t-dentro">
+    <h2 id="t-dentro">Por dentro da última fala</h2>
+    <p class="guia">O vendedor não digita preço. Quando precisa de um número, ele escreve o nome do dado, e o caixa preenche. Se ele escrever um valor por conta própria, a fala não chega até você.</p>
+    <div class="lado-a-lado">
+      <div class="cru">
+        <h3>O que o vendedor escreveu</h3>
+        <ol id="cru"><li class="vazio">Ainda não houve conversa.</li></ol>
+      </div>
+      <div class="mentira">
+        <h3>E se o vendedor mentir?</h3>
+        <p>Faça o vendedor inventar um preço na próxima fala e veja o que a trava faz com ela.</p>
+        <button type="button" id="mentir" aria-pressed="false">Fazer o vendedor mentir na próxima fala</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="provas" aria-labelledby="t-provas">
+    <h2 id="t-provas">As provas</h2>
+    <div id="provas"><p>Carregando o resultado das provas.</p></div>
+  </section>
+
+  <section class="travas" aria-labelledby="t-travas">
+    <h2 id="t-travas">O que não depende de o vendedor acertar</h2>
+    <p class="guia">Entender o pedido é a parte que erra. Por isso, quem protege o seu dinheiro é o caixa, que é código comum e não conversa.</p>
+    <ul>
+      <li><h3>O vendedor não escreve dinheiro</h3><p>Algarismo, porcentagem, “reais” e “grátis” só chegam à conversa vindos do caixa. Fala do vendedor com um valor digitado é barrada inteira.</p></li>
+      <li><h3>Só fecha depois do resumo</h3><p>O caixa imprime o resumo e o vendedor pergunta. Sem um sim logo depois, e sem mais nada na frase, a compra não fecha.</p></li>
+      <li><h3>Mudou a sacola, o sim caducou</h3><p>O resumo tem um selo. Se qualquer coisa mudar depois dele, o caixa não aceita fechar: imprime de novo e pergunta outra vez.</p></li>
+      <li><h3>Não vende o que não tem</h3><p>O estoque só baixa quando a compra fecha, e o caixa confere na hora. Se alguém levou a última peça antes, a venda não acontece.</p></li>
+      <li><h3>Uma confirmação, um pedido</h3><p>Cada sim tem uma chave. A mesma chave devolve o mesmo pedido, e a chave de uma compra não serve para a compra de outra pessoa.</p></li>
+    </ul>
+  </section>
+
+  <section class="servidor" aria-labelledby="t-servidor">
+    <h2 id="t-servidor">A mesma loja, para o agente dos outros</h2>
+    <p class="guia">Na página, quem compra conversa com o vendedor da loja. No servidor, o mesmo caixa atende o ACP, um protocolo aberto para um agente de fora montar a sacola, escolher a entrega e fechar a compra em nome de uma pessoa.</p>
+    <pre><code id="comandos">pip install git+https://github.com/mandelli05/pode-embrulhar
+
+# sobe a loja com o protocolo ACP
+python -m loja servir
+
+# compra pelo terminal, com o vendedor da página
+node conversa.mjs</code></pre>
+    <button type="button" id="copiar">Copiar os comandos</button>
+    <p class="aviso">O servidor segue a versão 2026-04-17 do ACP e toda resposta dele é conferida com os esquemas oficiais. Ele ainda não vendeu para um agente de verdade.</p>
+  </section>
+</main>
+
+<footer class="rodape">
+  <p>Feito por <b>Matheus Mandelli</b>, engenheiro de IA</p>
+  <p><a href="https://github.com/mandelli05/pode-embrulhar">Código no GitHub</a> <a href="https://www.linkedin.com/in/matheusmandelli">LinkedIn</a> <a href="https://mandelli05.github.io">Portfólio</a></p>
+</footer>
+
+<noscript><p class="sem-js">Esta página precisa de JavaScript para a loja funcionar.</p></noscript>
+<script type="module" src="js/pagina.js"></script>
+</body>
+</html>

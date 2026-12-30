@@ -41,6 +41,9 @@ export class Loja {
     return { sku, produto: p.id, cor: partes[1], tamanho: partes[2], nome: p.nome + ' ' + cor + (partes[2] === 'U' ? '' : ' ' + partes[2]), preco: p.preco };
   }
 
+  /* o que tem na loja, com o preço de cada produto. O vendedor pede esta lista pronta: ele não lê preço */
+  vitrine() { return this.cadastro.produtos.map((p) => ({ id: p.id, nome: p.nome, preco: p.preco })); }
+
   estoque(sku) { return this.quantidades.get(sku) ?? 0; }
   todoOEstoque() { return Object.fromEntries([...this.quantidades].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))); }
   pedido(numero) { return this.feitos.find((p) => p.numero === numero) ?? null; }

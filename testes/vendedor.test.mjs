@@ -110,7 +110,8 @@ test('tudo numa fala só: item, CEP, entrega, cupom e pode fechar', () => {
 
 test('sim com mais coisa na frase não fecha a compra', () => {
   for (const fala of ['sim, mas quanto tempo demora?', 'ok, e se não servir?', 'pode ser que eu compre', 'ok google que horas são', 'claro que não', 'pode fechar depois?',
-    'sim sim, só um minuto', 'fechado, se meu cartão passar', 'tá bom filho, a mãe já vai', 'pode cancelar', 'embrulha pra presente e manda pra minha mãe']) {
+    'sim sim, só um minuto', 'fechado, se meu cartão passar', 'tá bom filho, a mãe já vai', 'pode cancelar', 'embrulha pra presente e manda pra minha mãe',
+    'só isso', 'sim?', 'isso tudo?', 'eu já confirmo', 'é só', 'mais nada', 'quero pagar']) {
     const c = noResumo();
     c.diz(fala);
     assert.equal(c.loja.pedidos().length, 0, fala);
@@ -126,6 +127,77 @@ test('sim limpo fecha, e a mesma confirmação não fecha duas vezes', () => {
     assert.equal(c.loja.pedidos().length, 1, fala);
     assert.equal(c.loja.estoque('bone/preto/U'), 6, fala);
   }
+});
+
+test('enquanto espera o sim, toda resposta termina na pergunta de embrulhar: um ok solto não responde a outra coisa', () => {
+  const c = noResumo();
+  assert.match(c.diz('quero falar com um atendente'), /loja de exemplo, sem atendente.*\nVendedor: O total do resumo é R\$ 74,80\. Posso embrulhar assim\?$/);
+  assert.match(c.diz('vou pensar'), /Sem pressa\. Quando decidir, é só dizer que eu posso embrulhar\.$/);
+  assert.match(c.diz('qual o total?'), /TOTAL \.+ R\$ 74,80\nVendedor: Esse é o resumo do caixa\. Posso embrulhar\?$/);
+  assert.equal(c.diz('pode tirar a camiseta?').match(/TOTAL/g).length, 1); // não achou, e mostra o resumo uma vez só
+  assert.equal(c.loja.pedidos().length, 0);
+  assert.match(c.diz('sim, só isso'), /pedido PE-0001/);
+});
+
+test('pergunta que ficou sem resposta não prende a conversa', () => {
+  let c = conversa();
+  assert.match(c.diz('tem camiseta prata?'), /Em prata, não\..*\nVendedor: Camiseta básica\. Qual cor/);
+  c.diz('quero duas camisetas pretas M e três bonés bege'); // respondeu com um pedido inteiro: a oferta vira o pedido
+  assert.deepEqual([...c.compra.sacola], [['camiseta/preto/M', 2], ['bone/bege/U', 3]]);
+
+  c = conversa();
+  c.diz('quero uma camiseta');
+  assert.match(c.diz('só isso'), /Antes de fechar, falta um detalhe\.\nVendedor: Camiseta básica\. Qual cor/);
+  assert.match(c.diz('só isso'), /Deixei a camiseta básica de fora\.\nVendedor: A sacola ainda está vazia/);
+
+  c = conversa();
+  ate(c, 'um boné preto', 'quero uma camiseta');
+  assert.match(c.diz('deixa pra lá'), /Tudo bem, deixei a camiseta básica de fora\.\nVendedor: Mais alguma coisa\?/); // só o item da pergunta sai
+  assert.deepEqual([...c.compra.sacola], [['bone/preto/U', 1]]);
+  ate(c, 'duas camisetas listradas azul marinho M e uma branca G');
+  assert.match(c.diz('tira a branca'), /Tudo bem, deixei a camiseta listrada de fora\./);
+
+  c = conversa();
+  c.diz('quero uma camiseta');
+  assert.match(c.diz('e um boné bege'), /1 x boné bege(.*\n)+Vendedor: Camiseta básica\. Qual cor/); // o que está completo entra, a pergunta continua
+});
+
+test('oferta que ninguém aceitou não entra na sacola', () => {
+  let c = conversa();
+  c.diz('quanto custa a jaqueta?');
+  assert.match(c.diz('quanto custa o boné?'), /O boné sai por R\$ 59,90\.\nVendedor: Quer que eu coloque na sacola\?/);
+  assert.match(c.diz('sim'), /Boné\. Qual cor: preto ou bege\?/); // a oferta de antes, da jaqueta, saiu
+  c = conversa();
+  c.diz('quanto custa a jaqueta?');
+  assert.match(c.diz('29010-000'), /Entrega econômica.*\n.*\nVendedor: O que você quer levar\?/);
+  assert.equal(c.compra.sacola.size, 0);
+  c = conversa();
+  c.diz('quanto custa a jaqueta?');
+  assert.match(c.diz('a amarela G'), /1 x jaqueta corta-vento amarela G/); // o detalhe aceita a oferta
+  c = conversa();
+  c.diz('tem moletom cinza G?');
+  assert.match(c.diz('quanto é mesmo?'), /O moletom canguru sai por R\$ 189,90\.\nVendedor: Quer que eu coloque na sacola\?/);
+  assert.equal(c.compra.sacola.size, 0);
+  assert.match(c.diz('sim'), /1 x moletom canguru cinza G/);
+});
+
+test('número que não é quantidade, limite por item e cupom trocado', () => {
+  let c = conversa();
+  ate(c, 'bermuda', 'cáqui');
+  assert.match(c.diz('44'), /Aqui o tamanho vai por letra\.\nVendedor: Bermuda de sarja cáqui\. Qual tamanho/);
+  assert.match(c.diz('M'), /1 x bermuda de sarja cáqui M/);
+  c = conversa();
+  c.diz('cinco pares de meia preta');
+  assert.match(c.diz('mais duas'), /O caixa só deixa levar até 6 de cada item\. Quer que eu coloque até onde dá\?/);
+  assert.match(c.diz('sim'), /6 x par de meias pretas/);
+  assert.match(c.diz('mais uma'), /a sua sacola já está nesse limite/);
+  assert.match(c.diz('primeira10'), /Cupom aceito/);
+  assert.match(c.diz('frete0'), /O caixa aceita um cupom por compra: este entrou no lugar do anterior\./);
+  ate(c, 'só isso', '2901');
+  assert.match(c.diz('2901'), /Esse CEP não parece completo/);
+  assert.match(c.diz('29010-000'), /Qual entrega você prefere\?/);
+  assert.match(c.diz('qual chega antes?'), /O prazo e o valor de cada uma estão no papel do caixa/);
+  assert.match(c.diz('tanto faz'), /Entrega econômica(.*\n)+Vendedor: Esse é o resumo do caixa/);
 });
 
 test('mudou a sacola depois do resumo: o caixa mostra de novo, e o sim de antes não vale', () => {

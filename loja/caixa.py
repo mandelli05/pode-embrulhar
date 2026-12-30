@@ -85,6 +85,10 @@ class Loja:
         nome = p["nome"] + " " + cor + ("" if partes[2] == "U" else " " + partes[2])
         return {"sku": sku, "produto": p["id"], "cor": partes[1], "tamanho": partes[2], "nome": nome, "preco": p["preco"]}
 
+    def vitrine(self) -> list[dict]:
+        """O que tem na loja, com o preço de cada produto. O vendedor pede esta lista pronta: ele não lê preço."""
+        return [{"id": p["id"], "nome": p["nome"], "preco": p["preco"]} for p in self.cadastro["produtos"]]
+
     def estoque(self, sku: str) -> int:
         linha = self._db.execute("SELECT quantidade FROM estoque WHERE sku = ?", (sku,)).fetchone()
         return linha[0] if linha else 0

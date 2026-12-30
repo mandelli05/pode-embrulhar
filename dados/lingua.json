@@ -84,7 +84,7 @@
  "entregas": [
   [
    "economica",
-   "\\b(economica|economico|mais barata|mais barato|barata|barato|normal|comum|a primeira|primeira|de graca|gratis)\\b"
+   "\\b(economica|economico|mais barata|mais barato|barata|barato|normal|comum|a primeira|primeira|de graca|gratis|tanto faz|qualquer uma|qualquer um|a que for)\\b"
   ],
   [
    "expressa",
@@ -154,10 +154,11 @@
    "\\b(quero|queria|quer|me ve|me da|me manda|vou querer|vou levar|levo|levar|manda|coloca\\w*|adiciona\\w*|bota|botar|poe|por na sacola|comprar|compro|preciso de|to precisando|gostaria)\\b"
   ]
  ],
+ "acabei": "\\b(so isso|e so|era so|era isso|so esses?|so essas?|mais nada|nada mais|por enquanto e so)\\b",
  "sim_frases": "\\b(pode embrulhar|pode fechar|pode cobrar|pode mandar|pode sim|pode ser|claro que sim|com certeza|tudo certo|ta certo|ta otimo|ta bom|esta bom|esta certo|manda ver|mandar ver|nao tem problema|sem problema)\\b",
  "sim": "\\b(sim|afirmativo|joia|legal|show|certissimo|tranquilo|isso|claro|certo|certinho|correto|exato|exatamente|positivo|perfeito|fechado|fechou|combinado|beleza|blz|ok|okay|uhum|aham|otimo|maravilha|confirmo|confirma|confirmado|bora|embrulha|embrulhe|fecha|pode)\\b(?! (deixar|esperar|mudar|trocar|tirar|esquecer|repetir|falar|me|passar|colocar|por(?! favor| gentileza)|botar|dizer))",
- "nao": "\\b(nao|nunca|negativo|errado|nenhum|nenhuma|nada disso|esquece|esquecer|deixa pra la|deixa quieto|de jeito nenhum|nem pensar)\\b",
- "duvida": "\\b((eu |te |eu te )?(confirmo|aviso|volto|falo|vejo|compro|fecho|pago) (amanha|depois|mais tarde|outra hora|outro dia|semana que vem)|(amanha|mais tarde|depois) (eu |te |eu te )?(confirmo|aviso|volto|vejo|falo|compro|fecho|pago)|vou pensar|vou ver|deixa eu (ver|pensar|olhar|conferir|perguntar)|preciso (ver|pensar|olhar)|nao sei|talvez|espera|pera|perai|pera ai|um momento|um minuto|um minutinho|um instante|um segundo|calma|ainda nao|nao tenho certeza|to so olhando|so olhando|so pesquisando)\\b",
+ "nao": "\\b(nao|nunca|negativo|errado|nenhum|nenhuma|nada disso|esquece|esquecer|deixa pra la|deixa quieto|de jeito nenhum|nem pensar)\\b|^deixa( iss[oa]| ess[ea])?$",
+ "duvida": "\\b((eu |te |eu te )?(confirmo|aviso|volto|falo|vejo|compro|fecho|pago) (amanha|depois|mais tarde|outra hora|outro dia|semana que vem|ja ja|daqui a pouco|logo|em instantes)|(amanha|mais tarde|depois|ja ja|daqui a pouco|logo|em instantes|ja) (eu |te |eu te )?(confirmo|aviso|volto|vejo|falo|compro|fecho|pago)|vou pensar|vou ver|deixa eu (ver|pensar|olhar|conferir|perguntar)|preciso (ver|pensar|olhar)|nao sei|talvez|espera|pera|perai|pera ai|um momento|um minuto|um minutinho|um instante|um segundo|calma|ainda nao|nao tenho certeza|to so olhando|so olhando|so pesquisando)\\b",
  "sim_enchimento": [
   "por",
   "favor",
@@ -187,7 +188,6 @@
   "entao",
   "mesmo",
   "assim",
-  "ja",
   "pra",
   "para",
   "mim",

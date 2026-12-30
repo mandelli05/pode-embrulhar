@@ -14,11 +14,12 @@ export const entendeu = (f) => f.intencao !== null || f.sim !== null || temDado(
 export function criarOuvido(lingua, cadastro) {
   const re = (p, f = '') => new RegExp(p, f), todos = (p) => new RegExp(p, 'g');
   const SAUDACAO = re(lingua.saudacao), CEP = re(lingua.cep), CUPOM = re(lingua.cupom), CUPOM_SOLTO = re(lingua.cupom_solto);
-  const JUNTAS = todos(lingua.juntas), TODOS = re(lingua.todos), MAIS = /\b(mais (um|uma|\d+|outr[oa])|outr[oa] (igual|dess[ea]s?|del[ea]s?|dest[ea]s?))\b/, TROCA = re(lingua.troca);
+  const JUNTAS = todos(lingua.juntas), TODOS = re(lingua.todos), TROCA = re(lingua.troca);
+  const MAIS = re('\\b(mais (' + Object.keys(lingua.numeros).join('|') + '|\\d+)|outr[oa] (igual|dess[ea]s?|del[ea]s?|dest[ea]s?))\\b'); // "mais uma", "mais duas", "outra igual"
   const CODIGOS = Object.keys(cadastro.cupons).map((c) => c.toLowerCase());
   const INTENCOES = lingua.intencoes.map(([nome, p]) => [nome, re(p)]);
   const SIM_FRASES = todos(lingua.sim_frases), SIM = re(lingua.sim), SIM_TODOS = todos(lingua.sim), NAO = re(lingua.nao), DUVIDA = re(lingua.duvida);
-  const NAO_NO_FIM = re('(?:' + lingua.nao + ')$'), ENCHE = lingua.sim_enchimento;
+  const NAO_NO_FIM = re('(?:' + lingua.nao + ')$'), ENCHE = lingua.sim_enchimento, ACABEI = todos(lingua.acabei);
   const TAMANHOS = lingua.tamanhos.map(([t, p]) => [t, re(p)]), ENTREGAS = lingua.entregas.map(([e, p]) => [e, re(p)]);
   const NUM = new Map(Object.entries(lingua.numeros));
   const mais = (lista) => lista.sort((a, b) => b[0].length - a[0].length).map(([palavra, valor]) => [re('\\b' + escapar(palavra) + '\\b'), valor, palavra]);
@@ -33,9 +34,10 @@ export function criarOuvido(lingua, cadastro) {
     return semAcento(texto.toLowerCase()).replace(/[,;]+/g, ' , ').replace(/[^a-z0-9, ]+/g, ' ').replace(/ +/g, ' ').trim();
   }
 
-  /* vale a primeira palavra de sim ou de não. Um não depois do sim desfaz o sim: no fim da fala ele nega, no meio fica a dúvida */
+  /* vale a primeira palavra de sim ou de não. Um não depois do sim desfaz o sim: no fim da fala ele nega, no meio fica a dúvida.
+     "só isso" e "mais nada" dizem que a pessoa acabou de escolher: não são sim nem não */
   function simOuNao(s) {
-    const polar = s.replace(SIM_FRASES, 'sim'), mSim = SIM.exec(polar), mNao = NAO.exec(polar);
+    const polar = s.replace(SIM_FRASES, 'sim').replace(ACABEI, ' ').replace(/ +/g, ' ').trim(), mSim = SIM.exec(polar), mNao = NAO.exec(polar);
     if (mNao && (!mSim || mNao.index < mSim.index)) return false;
     if (!mSim || DUVIDA.test(polar)) return null;
     if (mNao) return NAO_NO_FIM.test(polar) ? false : null;
@@ -45,7 +47,7 @@ export function criarOuvido(lingua, cadastro) {
   /* junto de um sim, as palavras que o ouvido não entendeu. Com sobra, o vendedor não fecha a compra */
   function sobraDe(s, intencao) {
     const conhecidas = new Set(ENCHE), guardar = (trecho) => trecho.split(' ').filter(Boolean).forEach((p) => conhecidas.add(p));
-    for (const padrao of [SIM_FRASES, SIM_TODOS]) for (const m of s.matchAll(padrao)) guardar(m[0]);
+    for (const padrao of [SIM_FRASES, SIM_TODOS, ACABEI]) for (const m of s.matchAll(padrao)) guardar(m[0]);
     if (intencao === 'fechar') guardar(INTENCOES.find(([nome]) => nome === 'fechar')[1].exec(s)[0]);
     return s.split(' ').filter((p) => p !== ',' && !conhecidas.has(p));
   }
@@ -84,8 +86,8 @@ export function criarOuvido(lingua, cadastro) {
     for (const [nome, padrao] of INTENCOES) if (padrao.test(s)) { f.intencao = nome; break; }
     f.querFechar = INTENCOES.find(([nome]) => nome === 'fechar')[1].test(s); // "..., pode fechar" no fim de uma fala que pede outra coisa
     f.sim = simOuNao(s);
-    f.duvida = f.sim !== false && DUVIDA.test(s);
-    if (f.sim === true) f.sobra = sobraDe(s, f.intencao);
+    f.duvida = DUVIDA.test(s); // "não sei" e "ainda não" são um não e uma dúvida ao mesmo tempo
+    if (f.sim === true) f.sobra = sobraDe(s, f.intencao).concat(String(texto).includes('?') ? ['?'] : []); // sim com pergunta junto não é sim limpo
 
     for (const [entrega, padrao] of ENTREGAS) if (padrao.test(s)) { f.entrega = entrega; break; }
     // "a primeira" e "a segunda" só são entrega quando a pergunta era a entrega
@@ -109,8 +111,8 @@ export function criarOuvido(lingua, cadastro) {
       f.itens.push(item);
       if (item.produto || item.opcoes) anterior = item;
     }
-    // um número solto só é quantidade se vier com produto, cor ou tamanho, ou respondendo "quantas?"
-    f.itens = f.itens.filter((i) => i.produto || i.opcoes || i.cor || i.corQueNaoTem || i.tamanho || f.mais || esperando === 'quantidade' || (/^(quero |sao |na verdade |vou querer )*\w+$/.test(s) && !/outr[oa]s?$/.test(s)));
+    // um número solto só é quantidade se vier com produto, cor ou tamanho, com "mais", ou sozinho na fala ("quero duas")
+    f.itens = f.itens.filter((i) => i.produto || i.opcoes || i.cor || i.corQueNaoTem || i.tamanho || f.mais || (/^(quero |sao |na verdade |vou querer )*\w+$/.test(s) && !/outr[oa]s?$/.test(s)));
     return f;
   };
 }
