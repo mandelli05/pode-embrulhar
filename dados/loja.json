@@ -1,0 +1,509 @@
+{
+ "nome": "Pode embrulhar",
+ "moeda": "brl",
+ "produtos": [
+  {
+   "id": "camiseta",
+   "nome": "camiseta básica",
+   "artigo": "a",
+   "genero": "f",
+   "preco": 6990,
+   "cores": [
+    "preto",
+    "branco",
+    "marinho",
+    "verde"
+   ],
+   "tamanhos": [
+    "P",
+    "M",
+    "G",
+    "GG"
+   ],
+   "sinonimos": [
+    "camiseta basica",
+    "camisetas basicas",
+    "camiseta lisa",
+    "camisetas lisas",
+    "basica",
+    "basicas",
+    "camiseta",
+    "camisetas",
+    "t shirt",
+    "tshirt"
+   ],
+   "estoque": {
+    "preto/P": 6,
+    "preto/M": 8,
+    "preto/G": 10,
+    "preto/GG": 3,
+    "branco/P": 9,
+    "branco/M": 2,
+    "branco/G": 4,
+    "branco/GG": 0,
+    "marinho/P": 3,
+    "marinho/M": 5,
+    "marinho/G": 7,
+    "marinho/GG": 9,
+    "verde/P": 1,
+    "verde/M": 8,
+    "verde/G": 10,
+    "verde/GG": 3
+   }
+  },
+  {
+   "id": "listrada",
+   "nome": "camiseta listrada",
+   "artigo": "a",
+   "genero": "f",
+   "preco": 7990,
+   "cores": [
+    "marinho",
+    "vermelho"
+   ],
+   "tamanhos": [
+    "P",
+    "M",
+    "G",
+    "GG"
+   ],
+   "sinonimos": [
+    "camiseta listrada",
+    "camisetas listradas",
+    "listrada",
+    "listradas",
+    "de listra",
+    "de listras"
+   ],
+   "estoque": {
+    "marinho/P": 3,
+    "marinho/M": 5,
+    "marinho/G": 7,
+    "marinho/GG": 9,
+    "vermelho/P": 6,
+    "vermelho/M": 0,
+    "vermelho/G": 10,
+    "vermelho/GG": 3
+   }
+  },
+  {
+   "id": "moletom",
+   "nome": "moletom canguru",
+   "artigo": "o",
+   "genero": "m",
+   "preco": 18990,
+   "cores": [
+    "cinza",
+    "preto"
+   ],
+   "tamanhos": [
+    "P",
+    "M",
+    "G",
+    "GG"
+   ],
+   "sinonimos": [
+    "moletom canguru",
+    "moletom",
+    "moletons",
+    "canguru",
+    "casaco de moletom",
+    "blusa de frio",
+    "blusa de moletom"
+   ],
+   "estoque": {
+    "cinza/P": 4,
+    "cinza/M": 6,
+    "cinza/G": 8,
+    "cinza/GG": 1,
+    "preto/P": 7,
+    "preto/M": 9,
+    "preto/G": 0,
+    "preto/GG": 4
+   }
+  },
+  {
+   "id": "bermuda",
+   "nome": "bermuda de sarja",
+   "artigo": "a",
+   "genero": "f",
+   "preco": 11990,
+   "cores": [
+    "caqui",
+    "marinho"
+   ],
+   "tamanhos": [
+    "P",
+    "M",
+    "G",
+    "GG"
+   ],
+   "sinonimos": [
+    "bermuda de sarja",
+    "bermuda",
+    "bermudas",
+    "short",
+    "shorts"
+   ],
+   "estoque": {
+    "caqui/P": 7,
+    "caqui/M": 9,
+    "caqui/G": 2,
+    "caqui/GG": 4,
+    "marinho/P": 10,
+    "marinho/M": 3,
+    "marinho/G": 5,
+    "marinho/GG": 7
+   }
+  },
+  {
+   "id": "jaqueta",
+   "nome": "jaqueta corta-vento",
+   "artigo": "a",
+   "genero": "f",
+   "preco": 24990,
+   "cores": [
+    "preto",
+    "amarelo"
+   ],
+   "tamanhos": [
+    "P",
+    "M",
+    "G",
+    "GG"
+   ],
+   "sinonimos": [
+    "jaqueta corta vento",
+    "corta vento",
+    "jaqueta",
+    "jaquetas"
+   ],
+   "estoque": {
+    "preto/P": 2,
+    "preto/M": 4,
+    "preto/G": 6,
+    "preto/GG": 8,
+    "amarelo/P": 0,
+    "amarelo/M": 7,
+    "amarelo/G": 9,
+    "amarelo/GG": 2
+   }
+  },
+  {
+   "id": "bone",
+   "nome": "boné",
+   "artigo": "o",
+   "genero": "m",
+   "preco": 5990,
+   "cores": [
+    "preto",
+    "bege"
+   ],
+   "tamanhos": [
+    "U"
+   ],
+   "sinonimos": [
+    "bone",
+    "bones"
+   ],
+   "estoque": {
+    "preto/U": 7,
+    "bege/U": 3
+   }
+  },
+  {
+   "id": "meia",
+   "nome": "par de meias",
+   "artigo": "o",
+   "genero": "fp",
+   "preco": 1990,
+   "cores": [
+    "branco",
+    "preto"
+   ],
+   "tamanhos": [
+    "U"
+   ],
+   "sinonimos": [
+    "par de meias",
+    "par de meia",
+    "pares de meia",
+    "pares de meias",
+    "meias",
+    "meia"
+   ],
+   "estoque": {
+    "branco/U": 12,
+    "preto/U": 9
+   }
+  },
+  {
+   "id": "ecobag",
+   "nome": "ecobag de lona",
+   "artigo": "a",
+   "genero": "f",
+   "preco": 3990,
+   "cores": [
+    "cru"
+   ],
+   "tamanhos": [
+    "U"
+   ],
+   "sinonimos": [
+    "ecobag de lona",
+    "ecobag",
+    "ecobags",
+    "sacola de lona",
+    "bolsa de lona"
+   ],
+   "estoque": {
+    "cru/U": 6
+   }
+  }
+ ],
+ "cores": {
+  "preto": {
+   "m": "preto",
+   "f": "preta",
+   "fp": "pretas",
+   "sinonimos": [
+    "preto",
+    "preta",
+    "pretos",
+    "pretas",
+    "negro",
+    "negra"
+   ]
+  },
+  "branco": {
+   "m": "branco",
+   "f": "branca",
+   "fp": "brancas",
+   "sinonimos": [
+    "branco",
+    "branca",
+    "brancos",
+    "brancas"
+   ]
+  },
+  "marinho": {
+   "m": "azul-marinho",
+   "f": "azul-marinho",
+   "fp": "azul-marinho",
+   "sinonimos": [
+    "azul marinho",
+    "marinho",
+    "azul escuro",
+    "azul",
+    "azuis"
+   ]
+  },
+  "verde": {
+   "m": "verde",
+   "f": "verde",
+   "fp": "verdes",
+   "sinonimos": [
+    "verde musgo",
+    "verde",
+    "verdes"
+   ]
+  },
+  "vermelho": {
+   "m": "vermelho",
+   "f": "vermelha",
+   "fp": "vermelhas",
+   "sinonimos": [
+    "vermelho",
+    "vermelha",
+    "vermelhos",
+    "vermelhas"
+   ]
+  },
+  "cinza": {
+   "m": "cinza",
+   "f": "cinza",
+   "fp": "cinza",
+   "sinonimos": [
+    "cinza mescla",
+    "cinza",
+    "cinzas",
+    "mescla"
+   ]
+  },
+  "caqui": {
+   "m": "cáqui",
+   "f": "cáqui",
+   "fp": "cáqui",
+   "sinonimos": [
+    "caqui"
+   ]
+  },
+  "amarelo": {
+   "m": "amarelo",
+   "f": "amarela",
+   "fp": "amarelas",
+   "sinonimos": [
+    "amarelo",
+    "amarela",
+    "amarelos",
+    "amarelas"
+   ]
+  },
+  "bege": {
+   "m": "bege",
+   "f": "bege",
+   "fp": "bege",
+   "sinonimos": [
+    "bege",
+    "beges",
+    "areia"
+   ]
+  },
+  "cru": {
+   "m": "cru",
+   "f": "crua",
+   "fp": "cruas",
+   "sinonimos": [
+    "cru",
+    "crua",
+    "natural"
+   ]
+  }
+ },
+ "tamanhos": {
+  "P": "P",
+  "M": "M",
+  "G": "G",
+  "GG": "GG",
+  "U": "tamanho único"
+ },
+ "frete": {
+  "gratis_a_partir_de": 29900,
+  "opcoes": {
+   "economica": "Entrega econômica",
+   "expressa": "Entrega expressa"
+  },
+  "regioes": {
+   "0": {
+    "economica": [
+     1690,
+     5
+    ],
+    "expressa": [
+     2790,
+     2
+    ]
+   },
+   "1": {
+    "economica": [
+     1690,
+     5
+    ],
+    "expressa": [
+     2790,
+     2
+    ]
+   },
+   "2": {
+    "economica": [
+     1490,
+     4
+    ],
+    "expressa": [
+     2490,
+     2
+    ]
+   },
+   "3": {
+    "economica": [
+     1790,
+     5
+    ],
+    "expressa": [
+     2990,
+     3
+    ]
+   },
+   "4": {
+    "economica": [
+     2290,
+     7
+    ],
+    "expressa": [
+     3990,
+     4
+    ]
+   },
+   "5": {
+    "economica": [
+     2490,
+     8
+    ],
+    "expressa": [
+     4290,
+     4
+    ]
+   },
+   "6": {
+    "economica": [
+     2990,
+     10
+    ],
+    "expressa": [
+     5490,
+     5
+    ]
+   },
+   "7": {
+    "economica": [
+     2190,
+     7
+    ],
+    "expressa": [
+     3790,
+     4
+    ]
+   },
+   "8": {
+    "economica": [
+     1990,
+     6
+    ],
+    "expressa": [
+     3290,
+     3
+    ]
+   },
+   "9": {
+    "economica": [
+     2190,
+     7
+    ],
+    "expressa": [
+     3590,
+     4
+    ]
+   }
+  }
+ },
+ "cupons": {
+  "PRIMEIRA10": {
+   "tipo": "percentual",
+   "valor": 10,
+   "teto": 3000,
+   "descricao": "10% nos itens, até R$ 30,00"
+  },
+  "FRETE0": {
+   "tipo": "frete",
+   "minimo": 15000,
+   "descricao": "entrega econômica grátis em compras a partir de R$ 150,00"
+  },
+  "NATAL25": {
+   "tipo": "percentual",
+   "valor": 25,
+   "validade": "2026-12-25",
+   "descricao": "25% nos itens, até o Natal de 2026"
+  }
+ },
+ "maximo_por_item": 6
+}

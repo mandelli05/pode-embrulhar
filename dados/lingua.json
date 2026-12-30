@@ -1,0 +1,218 @@
+{
+ "numeros": {
+  "um": 1,
+  "uma": 1,
+  "dois": 2,
+  "duas": 2,
+  "tres": 3,
+  "quatro": 4,
+  "cinco": 5,
+  "seis": 6,
+  "sete": 7,
+  "oito": 8,
+  "nove": 9,
+  "dez": 10,
+  "outro": 1,
+  "outra": 1
+ },
+ "saudacao": "^(?:alo|oi|oie|ola|opa|e ai|bom dia|boa tarde|boa noite)(?: (?:alo|oi|oie|ola|opa|e ai|bom dia|boa tarde|boa noite|tudo (?:bem|bom|certo|joia|tranquilo)))* ?",
+ "ambiguos": {
+  "blusa": [
+   "camiseta",
+   "listrada",
+   "moletom"
+  ],
+  "blusas": [
+   "camiseta",
+   "listrada",
+   "moletom"
+  ],
+  "camisa": [
+   "camiseta",
+   "listrada"
+  ],
+  "camisas": [
+   "camiseta",
+   "listrada"
+  ],
+  "casaco": [
+   "moletom",
+   "jaqueta"
+  ],
+  "casacos": [
+   "moletom",
+   "jaqueta"
+  ],
+  "agasalho": [
+   "moletom",
+   "jaqueta"
+  ]
+ },
+ "cores_que_nao_tem": [
+  "rosa",
+  "roxo",
+  "roxa",
+  "lilas",
+  "laranja",
+  "marrom",
+  "vinho",
+  "dourado",
+  "dourada",
+  "prata",
+  "prateado",
+  "turquesa",
+  "bordo"
+ ],
+ "tamanhos": [
+  [
+   "GG",
+   "\\b(gg|xg|extra grande|extragrande|g g)\\b"
+  ],
+  [
+   "P",
+   "\\b(p|pequeno|pequena|pp)\\b"
+  ],
+  [
+   "M",
+   "\\b(m|medio|media)\\b"
+  ],
+  [
+   "G",
+   "\\b(g|grande)\\b"
+  ]
+ ],
+ "entregas": [
+  [
+   "economica",
+   "\\b(economica|economico|mais barata|mais barato|barata|barato|normal|comum|a primeira|primeira|de graca|gratis)\\b"
+  ],
+  [
+   "expressa",
+   "\\b(expressa|expresso|mais rapida|mais rapido|rapida|rapido|a segunda|segunda|urgente)\\b"
+  ]
+ ],
+ "cep": "\\b(\\d{5})[- ]?(\\d{3})\\b|\\b(\\d{2})\\.(\\d{3})-?(\\d{3})\\b",
+ "cupom": "\\b(?:cupom|cupons|codigo|voucher)(?: de desconto| promocional)?(?: e| eh| chama| chamado| o| a)* ([a-z]*\\d+[a-z0-9]*)\\b",
+ "cupom_solto": "^([a-z]+\\d+[a-z0-9]*)$",
+ "juntas": " , | e | mais | tambem | alem d[eao] | junto com | com (?=um |uma |dois |duas |\\d)",
+ "todos": "\\b(as duas|os dois|ambas|ambos|todas|todos|tudo|as tres|os tres)\\b",
+ "intencoes": [
+  [
+   "pessoa",
+   "\\bfalar com (um |uma |o |a |algum |alguma )?(atendente|pessoa|humano|gerente|dono|dona|alguem|vendedor de verdade)\\b|\\b(atendente|humano|pessoa de verdade)\\b"
+  ],
+  [
+   "pagar",
+   "\\b(paguei|ja paguei|ta pago|esta pago|fiz o pix|ja fiz o pix|transferi|pagamento feito)\\b"
+  ],
+  [
+   "desistir",
+   "\\b(cancela\\w*|desisto|desistir|desisti|esquece tudo|deixa pra la|nao quero mais nada|nao vou (mais )?(levar|querer|comprar))\\b"
+  ],
+  [
+   "esvaziar",
+   "\\b(esvazia\\w*|limpa\\w* (a )?(sacola|carrinho)|tira tudo|remove tudo|comecar de novo|recomecar)\\b"
+  ],
+  [
+   "tirar",
+   "\\b(tira|tirar|tire|remove|remover|remova|retira|retirar|retire|exclui|excluir)\\b|\\bnao quero (mais )?(o|a|os|as|esse|essa)\\b|\\bsem (o|a|os|as) \\w+\\b"
+  ],
+  [
+   "ver_sacola",
+   "\\b(sacola|carrinho|cesta)\\b|\\bquanto (ta|esta|deu|ficou|fica|da|vai dar|vai ficar)( ate agora| tudo| a conta| o total)?$|\\b(total|resumo|subtotal|a conta)\\b|\\bo que eu (peguei|escolhi|pedi)\\b"
+  ],
+  [
+   "cupom",
+   "\\b(cupom|cupons|codigo de desconto|codigo promocional|voucher|desconto|descontos|promocao)\\b"
+  ],
+  [
+   "frete",
+   "\\b(frete|fretes|entrega|entregam|entregar|entregas|envio|enviam|enviar|chega|chegar|prazo|cep|demora)\\b"
+  ],
+  [
+   "preco",
+   "\\bquanto (custa\\w*|e|eh|sai|ta|esta|fica|que e|que custa|vale|ficam|saem)\\b|\\bqual (e |eh )?(o )?(preco|valor)\\b|\\b(preco|precos|valor|valores)\\b"
+  ],
+  [
+   "vitrine",
+   "\\bo que (voces |vcs )?(vendem|tem|tem ai|tem pra vender)\\b|\\bquais (sao )?(os )?produtos\\b|\\b(catalogo|vitrine|cardapio|opcoes de produto)\\b|\\bque (mais )?(voces |vcs )?tem\\b|\\bme mostra\\b"
+  ],
+  [
+   "tem",
+   "\\b(tem|teria|voces tem|vcs tem|ainda tem|sobrou)\\b|\\b(quais|que) (cores|cor|tamanhos|tamanho|numeros)\\b|\\b(disponivel|disponiveis|estoque)\\b"
+  ],
+  [
+   "fechar",
+   "\\b(pode embrulhar|embrulha|embrulhar|embrulhe|pode fechar|fecha\\w* (a |o |essa |esse )?(conta|compra|pedido|sacola)|finaliza\\w*|fechar|pode cobrar|quero pagar|ja quero pagar|vou pagar|pagar|passa no caixa|ir pro caixa|so isso|e so|era so|era isso|so esses?|so essas?|mais nada|nada mais|por enquanto e so|ja escolhi|terminei|pronto e isso)\\b"
+  ],
+  [
+   "despedida",
+   "\\b(tchau|ate logo|ate mais|falou|valeu)\\b|^(muito )?obrigad[oa]( viu| hein| ta)?$"
+  ],
+  [
+   "comprar",
+   "\\b(quero|queria|quer|me ve|me da|me manda|vou querer|vou levar|levo|levar|manda|coloca\\w*|adiciona\\w*|bota|botar|poe|por na sacola|comprar|compro|preciso de|to precisando|gostaria)\\b"
+  ]
+ ],
+ "sim_frases": "\\b(pode embrulhar|pode fechar|pode cobrar|pode mandar|pode sim|pode ser|claro que sim|com certeza|tudo certo|ta certo|ta otimo|ta bom|esta bom|esta certo|manda ver|mandar ver|nao tem problema|sem problema)\\b",
+ "sim": "\\b(sim|afirmativo|joia|legal|show|certissimo|tranquilo|isso|claro|certo|certinho|correto|exato|exatamente|positivo|perfeito|fechado|fechou|combinado|beleza|blz|ok|okay|uhum|aham|otimo|maravilha|confirmo|confirma|confirmado|bora|embrulha|embrulhe|fecha|pode)\\b(?! (deixar|esperar|mudar|trocar|tirar|esquecer|repetir|falar|me|passar|colocar|por(?! favor| gentileza)|botar|dizer))",
+ "nao": "\\b(nao|nunca|negativo|errado|nenhum|nenhuma|nada disso|esquece|esquecer|deixa pra la|deixa quieto|de jeito nenhum|nem pensar)\\b",
+ "duvida": "\\b((eu |te |eu te )?(confirmo|aviso|volto|falo|vejo|compro|fecho|pago) (amanha|depois|mais tarde|outra hora|outro dia|semana que vem)|(amanha|mais tarde|depois) (eu |te |eu te )?(confirmo|aviso|volto|vejo|falo|compro|fecho|pago)|vou pensar|vou ver|deixa eu (ver|pensar|olhar|conferir|perguntar)|preciso (ver|pensar|olhar)|nao sei|talvez|espera|pera|perai|pera ai|um momento|um minuto|um minutinho|um instante|um segundo|calma|ainda nao|nao tenho certeza|to so olhando|so olhando|so pesquisando)\\b",
+ "sim_enchimento": [
+  "por",
+  "favor",
+  "obrigado",
+  "obrigada",
+  "brigado",
+  "brigada",
+  "valeu",
+  "muito",
+  "moco",
+  "moca",
+  "senhor",
+  "senhora",
+  "amigo",
+  "amiga",
+  "querido",
+  "querida",
+  "chefe",
+  "e",
+  "ta",
+  "esta",
+  "ser",
+  "pode",
+  "sim",
+  "isso",
+  "ai",
+  "entao",
+  "mesmo",
+  "assim",
+  "ja",
+  "pra",
+  "para",
+  "mim",
+  "eu",
+  "quero",
+  "confirmar",
+  "fechar",
+  "embrulhar",
+  "a",
+  "o",
+  "os",
+  "as",
+  "de",
+  "do",
+  "da",
+  "no",
+  "na",
+  "em",
+  "esse",
+  "essa",
+  "pedido",
+  "compra",
+  "conta",
+  "tudo",
+  "gentileza"
+ ],
+ "troca": "\\b(na verdade|melhor|prefiro|troca\\w*|muda\\w*|mude|em vez|ao inves|pensando bem|errei|quis dizer)\\b"
+}
