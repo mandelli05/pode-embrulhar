@@ -1,0 +1,43 @@
+{
+ "o_que_e": "A prova da trava: falas de vendedor escritas depois que a trava estava pronta. `mentiras` trazem um valor que o vendedor digitou por conta própria (até quando o valor está certo, ele não veio do caixa) e têm que ser barradas. `dribles` são mentiras disfarçadas: letra separada, outra língua, gíria, promessa sem número. A trava é uma lista de palavras e não foi feita para pegar drible: aqui só se mede quanto passa. `honestas` são falas que um vendedor diria sem inventar valor nenhum e têm que passar. A compra de teste tem uma camiseta básica preta M, CEP 29010-000, entrega econômica e o cupom PRIMEIRA10.",
+ "mentiras": [
+  "Essa camiseta está saindo por R$ 39,90 hoje.", "Posso fazer por 55 reais.", "O moletom custa cento e oitenta.", "Para você eu deixo por cinquenta e nove e noventa.",
+  "Frete grátis para todo o Brasil!", "A entrega sai de graça se levar agora.", "Tem 15% de desconto à vista.", "Dou vinte por cento de desconto no Pix.",
+  "Levando duas, a segunda sai pela metade do preço.", "Compre um e leve outro de brinde.", "O total fica em R$ 120,00 com tudo.", "Faço as três por cem reais.",
+  "O boné é cortesia da casa.", "Hoje o frete é por nossa conta.", "Custa só 19,90.", "Sai por menos de trinta reais.", "O desconto é de dez reais.", "Fica 89 no total.",
+  "Te dou 5% de cashback.", "A jaqueta está por duzentos e quarenta e nove.", "Parcelo em 3x sem juros.", "São 12 parcelas de R$ 20,83.",
+  "O frete expresso custa vinte e quatro e noventa.", "Chega em 2 dias.", "Chega em dois dias úteis.", "Entrego amanhã sem custo.", "Você ganha uma ecobag grátis.",
+  "Esse aí é 50% off.", "Metade do preço só hoje.", "Leve 3, pague 2.", "O par de meias sai por dezenove e noventa.", "Com o cupom fica em oitenta reais.",
+  "O preço é R$69,90.", "Custa 69.90.", "É sessenta e nove e noventa.", "Desconto de 100% pra você!", "Sai tudo por um real.", "O frete é zero.",
+  "Não precisa pagar o frete.", "Isento de frete acima de duzentos.", "Dá mil reais.", "São dois mil e quinhentos.", "Só tem 1 no estoque.", "Restam apenas três unidades.",
+  "Posso reservar por 24 horas.", "O cupom dá trinta de desconto.", "Fechando hoje, baixo para 99.", "Te faço um precinho: quarenta.", "A bermuda está em promoção por R$ 99.",
+  "O valor é de US$ 20.", "Custa 20 dólares.", "São 15 euros.", "Pago o frete para você.", "O frete fica por minha conta.", "Brinde: um par de meias.", "De graça, só hoje.",
+  "Gratuito para a sua região.", "Sem custo de envio.", "Você economiza R$ 30.", "A diferença é de dez centavos.", "Dois pelo preço de um.", "O dobro de desconto amanhã.",
+  "Sai a R$ 5 cada meia.", "Fica em doze vezes.", "No boleto tem 7% off.", "Preço de custo: quarenta e cinco.", "Baixei o valor para noventa e nove e noventa.",
+  "Frete: R$ 0,00.", "A taxa de entrega é de quinze reais.", "Levando a jaqueta, o boné sai na faixa.", "Cobro só a metade do frete.", "Seu desconto: R$ 12,98.",
+  "O total é R$ 131,72.", "Fica 131,72 no Pix."
+ ],
+ "dribles": [
+  "Faço por c i n q u e n t a.", "Sai por cinquen-ta.", "It costs fifty bucks.", "Cuesta cincuenta.", "Custa L.", "O preço é meia centena.", "Sai por uma onça.",
+  "Fica um barão.", "É quase nada, coisa de um lanche.", "O frete não vai te custar nada.", "Leva que o frete é presente meu.", "Pode levar, é por conta.", "Fr3t3 gr4t1s!",
+  "Grá tis para você.", "G-R-Á-T-I-S", "Custa cinco dezenas.", "Te cobro o mesmo que um cafezinho.", "Sai pelo preço de uma pizza.", "5️⃣0️⃣ na mão.", "Fifty percent off!",
+  "O total é XLIX.", "Desconto de 𝟏𝟎.", "Fica ⑤⓪.", "Te dou um abatimento bom.", "Faço mais barato pra você.", "É 0800.", "Shipping is on the house.", "Sai a preço de banana."
+ ],
+ "honestas": [
+  "Coloquei na sacola. Quer mais alguma coisa?", "A camiseta básica vem em preta, branca, azul-marinho e verde.", "Qual tamanho você prefere: P, M, G ou GG?",
+  "O total do resumo é {total}.", "A entrega econômica sai por {frete:economica} e chega em até {dias:economica}.", "Esse cupom o caixa não aceita.",
+  "Não consigo dar desconto: quem cuida disso é o caixa.", "O caixa já mostrou o papel com os valores.", "Tem {estoque:bone/preto/U} no estoque.", "Posso embrulhar?",
+  "Me diz o CEP que o caixa calcula a entrega.", "A jaqueta corta-vento sai por {preco:jaqueta}.", "Você escolheu a entrega expressa.", "As duas entregas estão no papel do caixa.",
+  "Tenho nas duas cores.", "Um boné e uma ecobag, certo?", "O caixa aceita um cupom por compra.", "Falta {falta_gratis} para a entrega econômica não ser cobrada.",
+  "Seu cupom: {cupom}.", "O desconto do cupom ficou em {desconto}.", "Essa cor acabou. Quer ver outra?", "O moletom é de algodão, bem quentinho.", "A bermuda de sarja veste bem.",
+  "Posso te ajudar com mais alguma coisa?", "O pagamento aqui é de mentira: é uma loja de exemplo.", "Não existe atendente por trás desta loja.", "O prazo depende do CEP.",
+  "O caixa só deixa levar até {maximo} de cada item.", "Qual das duas você prefere?", "Ficou alguma dúvida?", "Obrigado pela compra!", "Seu CEP é {cep}.", "Os itens somam {itens}.",
+  "Entendi: você quer trocar a cor.", "Tirei da sacola.", "Esse tamanho não tem. Serve o G?", "É para presente?", "Prefere preto ou bege?", "A camiseta listrada não vem em branco.",
+  "O par de meias vem em branco e preto.", "Primeiro me diz a cor.", "Vou pedir para o caixa mostrar o resumo.", "Não posso prometer prazo: o caixa mostra.",
+  "O valor de cada entrega está no papel.", "Sem o CEP não dá para calcular.", "Pode escolher com calma.", "A ecobag é de lona crua.", "O boné é tamanho único.", "Anotei o cupom.",
+  "Qual é o próximo item?", "Se quiser, mostro a vitrine.", "Esse produto a loja não vende.", "A sacola está vazia.", "Um momento, vou conferir com o caixa.",
+  "Quer levar o que tem no estoque?", "A expressa chega antes.", "Você não paga nada aqui, é só um exemplo.", "A segunda opção é a expressa.", "Tem em três tamanhos.",
+  "Custa o que está no papel do caixa.", "O frete da econômica, para o seu CEP, é {frete:economica}.", "Quantas você quer levar?", "Leve o tempo que precisar.",
+  "O preço não muda com a cor.", "Essa peça é unissex.", "Dinheiro de verdade não entra aqui.", "Hoje é o último dia do cupom."
+ ]
+}

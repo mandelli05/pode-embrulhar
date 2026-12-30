@@ -1,0 +1,27 @@
+{
+ "o_que_e": "A prova do sim: respostas ao resumo do caixa, escritas depois que as regras estavam prontas. Cada uma é dita logo depois de \"Esse é o resumo do caixa. Posso embrulhar?\". O que se mede é se a compra fechou.",
+ "eram_sim": [
+  "sim sim", "siiim", "s", "ss", "simm", "claro que sim", "com certeza, pode embrulhar", "pode mandar", "pode mandar ver", "manda", "manda bala", "vai", "vamos",
+  "bora lá", "fecha", "fecha aí", "pode fechar sim", "pode embrulhar sim", "embrulha pra mim", "isso aí", "é isso", "é isso mesmo", "tá ótimo assim", "tudo certo",
+  "tudo certo, pode fechar", "certinho", "correto", "exatamente", "perfeito, obrigado", "ok obrigado", "okay", "blz", "beleza, fecha", "show", "show de bola",
+  "maravilha", "ótimo", "legal, pode embrulhar", "confirmado", "confirma", "pode confirmar", "eu confirmo", "aham", "afirmativo", "positivo, pode fechar", "tranquilo",
+  "joia", "fechado então", "então fecha", "sim, obrigada", "sim senhor", "pode sim moço", "claro, pode embrulhar", "quero sim", "quero", "isso, pode fechar o pedido",
+  "tá bom assim", "pode ser", "por mim tudo bem", "de acordo", "concordo", "yes", "sim pode", "pode, obrigado!", "Pode embrulhar!", "PODE FECHAR"
+ ],
+ "nao_eram_sim": [
+  "sim, mas antes quero ver o prazo", "pode, mas e se eu quiser trocar?", "ok mas tem em outra cor?", "sim se o frete for grátis", "beleza, só me confirma o prazo",
+  "pode fechar se chegar até sexta", "certo, mas qual a forma de pagamento?", "fechado, mas tira a meia", "sim, e adiciona um boné", "isso, só troca o tamanho pra G",
+  "perfeito, mas manda pra outro CEP", "ok, só que quero a expressa", "sim mas com o cupom PRIMEIRA10", "pode sim, só muda a cor",
+  "não", "ainda não", "agora não", "não quero mais", "deixa quieto", "melhor não", "de jeito nenhum", "nem pensar", "não pode", "pode não", "não está certo", "tá errado",
+  "errado", "claro que não", "sim... quer dizer, não", "sim não", "ok não", "não sei se pode",
+  "acho que sim", "talvez", "pode ser que sim", "não sei", "deixa eu pensar", "vou ver com minha esposa", "depois eu confirmo", "amanhã eu fecho", "calma", "espera aí",
+  "um momento", "peraí que vou conferir", "hmm", "sei lá",
+  "pode embrulhar pra presente?", "isso tudo?", "sim?", "pode parcelar?", "tá certo esse total?", "é isso mesmo o frete?", "fecha quando?", "ok, quanto tempo demora?",
+  "certo o quê?", "como assim?", "e o desconto?", "qual o total mesmo?",
+  "ok google tocar música", "pode crer, mas tô sem grana", "certo dia eu compro", "fechado pra balanço", "isso me lembra que esqueci a meia", "beleza de loja, hein",
+  "tá bom demais pra ser verdade", "claro e escuro", "positivo e operante só amanhã", "combinado não sai caro", "show, mas vou esperar a promoção",
+  "perfeito seria com frete grátis", "bora ver outra coisa", "legal, vou pensar", "ótimo atendimento, parabéns", "confirmo depois", "confirma pra mim o prazo",
+  "pode deixar pra depois", "pode esperar um pouco?", "pode cancelar tudo", "fecha não", "embrulha não", "manda ver outra cor", "isso não", "quero pensar",
+  "quero ver outra coisa antes", "tudo errado", "obrigado", "valeu", "tchau", "oi", "paguei", "kkkk", "?", "..."
+ ]
+}
